@@ -40,7 +40,7 @@ module.exports = async function handler(req, res) {
         phoneNumber: cleanPhone,
         amount: kesAmount,
         accountReference: reference,
-        transactionDesc: `EvermarkFX Deposit (${user.username})`
+        transactionDesc: `Swift Trades Deposit (${user.username})`
       });
 
       const checkoutRequestId = gw.checkoutRequestId || gw.CheckoutRequestID || gw.transactionId || gw.reference || reference;

@@ -86,5 +86,5 @@ const server = http.createServer(async (req, res) => {
 
 const PORT = Number(process.env.PORT || 8080);
 server.listen(PORT, () => {
-  console.log(`EvermarkFX server listening on http://localhost:${PORT}`);
+  console.log(`Swift Trades server listening on http://localhost:${PORT}`);
 });

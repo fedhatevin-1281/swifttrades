@@ -2,14 +2,14 @@
 <meta charset="UTF-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>evermarkFX — Trade Smart, Earn Big</title>
-<link rel="canonical" href="https://evermarkfx.com/">
-<meta property="og:site_name" content="evermarkFX">
-<meta property="og:title" content="evermarkFX — Trade Smart, Earn Big">
-<meta property="og:url" content="https://evermarkfx.com/">
+<title>Swift Trades — Trade Smart, Earn Big</title>
+<link rel="canonical" href="https://swifttrades.broker/">
+<meta property="og:site_name" content="Swift Trades">
+<meta property="og:title" content="Swift Trades — Trade Smart, Earn Big">
+<meta property="og:url" content="https://swifttrades.broker/">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-:root{--bg-primary:#0a0e17;--bg-secondary:#0f1520;--bg-card:#131b2a;--border:#1e2d44;--border-light:#253550;--text-primary:#e8edf5;--text-secondary:#7b8ca8;--text-muted:#4a5d7a;--green:#00c853;--green-dark:#00a844;--green-bg:rgba(0,200,83,.08);--green-glow:rgba(0,200,83,.35);--red:#ff1744;--red-bg:rgba(255,23,68,.08);--red-glow:rgba(255,23,68,.35);--gold:#ffc107;--gold-bg:rgba(255,193,7,.1);--blue:#2979ff;--chart-bg:#000;--chart-green-fill:rgba(16,96,16,0.85);--chart-red-fill:rgba(80,16,16,0.85);--chart-line:#40D040;--chart-dot:rgba(64,208,64,0.25);--chart-grid:rgba(255,255,255,.07);--chart-grid-zero:rgba(255,255,255,.22);--chart-label:rgba(255,255,255,.35);--chart-ratebox:rgba(0,0,0,.75);--chart-ratebox-border:rgba(255,255,255,.45);--chart-rate-text:#fff}
+:root{--bg-primary:#070b14;--bg-secondary:#0c1220;--bg-card:#111a2e;--border:#1b2942;--border-light:#263959;--text-primary:#e8edf5;--text-secondary:#7b8ca8;--text-muted:#4a5d7a;--green:#00e5a3;--green-dark:#00c28a;--green-bg:rgba(0,229,163,.08);--green-glow:rgba(0,229,163,.35);--red:#ff1744;--red-bg:rgba(255,23,68,.08);--red-glow:rgba(255,23,68,.35);--gold:#ffc107;--gold-bg:rgba(255,193,7,.1);--blue:#38bdf8;--chart-bg:#000;--chart-green-fill:rgba(16,96,16,0.85);--chart-red-fill:rgba(80,16,16,0.85);--chart-line:#40D040;--chart-dot:rgba(64,208,64,0.25);--chart-grid:rgba(255,255,255,.07);--chart-grid-zero:rgba(255,255,255,.22);--chart-label:rgba(255,255,255,.35);--chart-ratebox:rgba(0,0,0,.75);--chart-ratebox-border:rgba(255,255,255,.45);--chart-rate-text:#fff}
 body.light-mode{--bg-primary:#f0f2f5;--bg-secondary:#ffffff;--bg-card:#f8f9fb;--border:#d8dce6;--border-light:#c4cbd8;--text-primary:#1a1d26;--text-secondary:#4a5568;--text-muted:#8896ab;--green:#00b84a;--green-dark:#009a3e;--green-bg:rgba(0,184,74,.1);--green-glow:rgba(0,184,74,.3);--red:#e0143c;--red-bg:rgba(224,20,60,.08);--red-glow:rgba(224,20,60,.3);--gold:#e6a800;--gold-bg:rgba(230,168,0,.1);--blue:#1a6dff;--chart-bg:#f5f7fa;--chart-green-fill:rgba(0,200,83,0.35);--chart-red-fill:rgba(255,23,68,0.30);--chart-line:#00a844;--chart-dot:rgba(0,168,68,0.3);--chart-grid:rgba(0,0,0,.08);--chart-grid-zero:rgba(0,0,0,.18);--chart-label:rgba(0,0,0,.4);--chart-ratebox:rgba(255,255,255,.9);--chart-ratebox-border:rgba(0,0,0,.2);--chart-rate-text:#1a1d26}
 /* Theme toggle */
 .theme-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--text-secondary);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s;font-size:16px;flex-shrink:0;position:relative;overflow:hidden}
@@ -75,7 +75,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
 
 .header{height:52px;background:var(--bg-secondary);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 14px;gap:8px;position:relative;z-index:100;transition:background .35s,border-color .35s}
 .logo-area{display:flex;align-items:center;gap:6px;text-decoration:none;flex-shrink:0}
-.logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#00c853,#00e676,#2979ff);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#000;font-family:'Space Grotesk';flex-shrink:0;box-shadow:0 0 12px rgba(0,200,83,.4)}
+.logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#00e5a3,#00c4ff,#3b82f6);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#000;font-family:'Space Grotesk';flex-shrink:0;box-shadow:0 0 12px rgba(0,200,83,.4)}
 .logo-text{font-family:'Space Grotesk';font-weight:700;font-size:15px;color:#fff;letter-spacing:-.5px;white-space:nowrap;flex-shrink:0}
 .logo-text span{color:var(--green)}
 .header-center{flex:1;display:flex;align-items:center;justify-content:center;gap:20px}
@@ -526,8 +526,8 @@ body.demo-active .trade-btn-sell{background:linear-gradient(135deg,#7c3aed,#5b21
 <!-- HEADER -->
 <div class="header" bis_skin_checked="1">
   <a href="index.html" class="logo-area">
-    <div class="logo-icon" bis_skin_checked="1">E</div>
-    <div class="logo-text" id="siteLogo" bis_skin_checked="1">evermark<span>FX</span></div>
+    <div class="logo-icon" bis_skin_checked="1">S</div>
+    <div class="logo-text" id="siteLogo" bis_skin_checked="1">Swift<span>Trades</span></div>
   </a>
   <div class="header-center" bis_skin_checked="1">
     <div class="header-stat" bis_skin_checked="1"><span class="header-stat-label">24h Volume</span><span class="header-stat-val" id="stat24Volume" style="color:var(--green)">KES 4.8M</span></div>
@@ -605,7 +605,7 @@ body.demo-active .trade-btn-sell{background:linear-gradient(135deg,#7c3aed,#5b21
       <span class="online-count" id="chatOnline">1,284 online</span>
       <button onclick="closeMobileChat()" style="display:none;margin-left:8px;background:transparent;border:1px solid var(--border);color:var(--text-secondary);border-radius:4px;padding:2px 8px;cursor:pointer;font-size:11px" class="mobile-chat-close">✕</button>
     </div>
-    <div class="chat-messages" id="chatMessages" bis_skin_checked="1"><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Trader101 on withdrawal of 195.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @AlphaWave on withdrawal of 250.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @PeakRider on withdrawal of 345.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @DeltaFX on withdrawal of 200.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @SwiftTrade on withdrawal of 345.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Nova77 on withdrawal of 100.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of 345.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vortex09 on withdrawal of 395.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Zenith40 on withdrawal of 124.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Pulse88 on withdrawal of 2000.00 KES 🎉🎉</div><div class="chat-msg bonus" bis_skin_checked="1">Orbit25: evermarkFX bonus of 10.00 KES received! 🎁</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Nexus18 on withdrawal of 1500.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Solace28 on withdrawal of 100.00 KES 🎉🎉</div><div class="chat-msg user" bis_skin_checked="1"><span class="name">Echo42:</span> Trade smart with the wave 📈</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Flemzy11 on earning KES 1,800.00 on evermarkFX 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Matrix33 on withdrawal of 300.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Flemzy11 on earning KES 1,800.00 on evermarkFX 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of 195.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of 1200.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Trader101 on withdrawal of 1200.00 KES 🎉🎉</div><div class="chat-msg user" bis_skin_checked="1"><span class="name">Horizon56:</span> evermarkFX is flying 🚀</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Cipher30 on withdrawal of 500.00 KES 🎉🎉</div><div class="chat-msg bonus" bis_skin_checked="1">Kinetix: Bonus of 10.00 KES has been credited 🎁</div><div class="chat-msg user" bis_skin_checked="1"><span class="name">Flux81:</span> Fastest instant withdrawals!</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of 2000.00 KES 🎉🎉</div><div class="chat-msg bonus" bis_skin_checked="1">Solace28: Bonus of 10.00 KES has been credited 🎁</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vanguard on withdrawal of 150.00 KES 🎉🎉</div><div class="chat-msg user" bis_skin_checked="1"><span class="name">Vertex72:</span> Fastest instant withdrawals!</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vortex09 on withdrawal of 700.00 KES 🎉🎉</div><div class="chat-msg bonus" bis_skin_checked="1">Momentum44: Bonus of 10.00 KES has been credited 🎁</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Quantum19 on withdrawal of 500.00 KES 🎉🎉</div><div class="chat-msg bonus" bis_skin_checked="1">Nova77: Bonus of 10.00 KES has been credited 🎁</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Pulse88 on withdrawal of 345.00 KES 🎉🎉</div><div class="chat-msg user" bis_skin_checked="1"><span class="name">Orbit25:</span> evermarkFX is flying 🚀</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @PeakRider on withdrawal of 650.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vertex72 on withdrawal of 500.00 KES 🎉🎉</div><div class="chat-msg user" bis_skin_checked="1"><span class="name">Apex99:</span> Green spike incoming!</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @PeakRider on withdrawal of 159.00 KES 🎉🎉</div><div class="chat-msg user" bis_skin_checked="1"><span class="name">Trader101:</span> Fastest instant withdrawals!</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Signal84 on withdrawal of 700.00 KES 🎉🎉</div><div class="chat-msg user" bis_skin_checked="1"><span class="name">Vector12:</span> Trade smart with the wave 📈</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Momentum44 on withdrawal of 300.00 KES 🎉🎉</div></div>
+    <div class="chat-messages" id="chatMessages" bis_skin_checked="1"><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Trader101 on withdrawal of 195.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @AlphaWave on withdrawal of 250.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @PeakRider on withdrawal of 345.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @DeltaFX on withdrawal of 200.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @SwiftTrade on withdrawal of 345.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Nova77 on withdrawal of 100.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of 345.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vortex09 on withdrawal of 395.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Zenith40 on withdrawal of 124.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Pulse88 on withdrawal of 2000.00 KES 🎉🎉</div><div class="chat-msg bonus" bis_skin_checked="1">Orbit25: Swift Trades bonus of 10.00 KES received! 🎁</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Nexus18 on withdrawal of 1500.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Solace28 on withdrawal of 100.00 KES 🎉🎉</div><div class="chat-msg user" bis_skin_checked="1"><span class="name">Echo42:</span> Trade smart with the wave 📈</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Flemzy11 on earning KES 1,800.00 on Swift Trades 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Matrix33 on withdrawal of 300.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Flemzy11 on earning KES 1,800.00 on Swift Trades 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of 195.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of 1200.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Trader101 on withdrawal of 1200.00 KES 🎉🎉</div><div class="chat-msg user" bis_skin_checked="1"><span class="name">Horizon56:</span> Swift Trades is flying 🚀</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Cipher30 on withdrawal of 500.00 KES 🎉🎉</div><div class="chat-msg bonus" bis_skin_checked="1">Kinetix: Bonus of 10.00 KES has been credited 🎁</div><div class="chat-msg user" bis_skin_checked="1"><span class="name">Flux81:</span> Fastest instant withdrawals!</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of 2000.00 KES 🎉🎉</div><div class="chat-msg bonus" bis_skin_checked="1">Solace28: Bonus of 10.00 KES has been credited 🎁</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vanguard on withdrawal of 150.00 KES 🎉🎉</div><div class="chat-msg user" bis_skin_checked="1"><span class="name">Vertex72:</span> Fastest instant withdrawals!</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vortex09 on withdrawal of 700.00 KES 🎉🎉</div><div class="chat-msg bonus" bis_skin_checked="1">Momentum44: Bonus of 10.00 KES has been credited 🎁</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Quantum19 on withdrawal of 500.00 KES 🎉🎉</div><div class="chat-msg bonus" bis_skin_checked="1">Nova77: Bonus of 10.00 KES has been credited 🎁</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Pulse88 on withdrawal of 345.00 KES 🎉🎉</div><div class="chat-msg user" bis_skin_checked="1"><span class="name">Orbit25:</span> Swift Trades is flying 🚀</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @PeakRider on withdrawal of 650.00 KES 🎉🎉</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vertex72 on withdrawal of 500.00 KES 🎉🎉</div><div class="chat-msg user" bis_skin_checked="1"><span class="name">Apex99:</span> Green spike incoming!</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @PeakRider on withdrawal of 159.00 KES 🎉🎉</div><div class="chat-msg user" bis_skin_checked="1"><span class="name">Trader101:</span> Fastest instant withdrawals!</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Signal84 on withdrawal of 700.00 KES 🎉🎉</div><div class="chat-msg user" bis_skin_checked="1"><span class="name">Vector12:</span> Trade smart with the wave 📈</div><div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Momentum44 on withdrawal of 300.00 KES 🎉🎉</div></div>
     <div class="chat-input-area" bis_skin_checked="1">
       <input class="chat-input" id="chatInput" placeholder="Say something..." onkeydown="if(event.key==='Enter')sendUserChat()">
       <button class="chat-send-btn" onclick="sendUserChat()">SEND</button>
@@ -702,7 +702,7 @@ body.demo-active .trade-btn-sell{background:linear-gradient(135deg,#7c3aed,#5b21
 
 <!-- Footer strip -->
 <div class="licence-strip" bis_skin_checked="1">
-  © evermarkFX — evermarkfx.com
+  © Swift Trades — swifttrades.broker
 </div>
 
 <!-- DEPOSIT MODAL (Safaricom M-Pesa) -->
@@ -797,17 +797,17 @@ body.demo-active .trade-btn-sell{background:linear-gradient(135deg,#7c3aed,#5b21
 
 <script>
 // ═══════════════════════════════════════════
-// EVERMARKFX CLIENT STATE & PERSISTENCE
+// SWIFT TRADES CLIENT STATE & PERSISTENCE
 // ═══════════════════════════════════════════
 // Load current logged in user from localStorage
-let currentUser = JSON.parse(localStorage.getItem('evermarkUser') || 'null');
-let balance = parseFloat(localStorage.getItem('evermarkRealBalance') || '0.00');
+let currentUser = JSON.parse(localStorage.getItem('swifttradesUser') || 'null');
+let balance = parseFloat(localStorage.getItem('swifttradesRealBalance') || '0.00');
 const DEMO_START_BALANCE = 10000;
 const IS_SIMUTED = /(^|\/)simuted(\/|\.html)?$/i.test(window.location.pathname);
 const SIMUTED_WIN_RATE = 80;
-const savedDemoPref = localStorage.getItem('evermarkIsDemoMode');
+const savedDemoPref = localStorage.getItem('swifttradesIsDemoMode');
 let isDemoMode = savedDemoPref !== null ? (savedDemoPref === 'true') : (!currentUser);
-let demoBalance = parseFloat(localStorage.getItem('evermarkDemoBalance') || DEMO_START_BALANCE);
+let demoBalance = parseFloat(localStorage.getItem('swifttradesDemoBalance') || DEMO_START_BALANCE);
 if (isNaN(demoBalance) || demoBalance < 0) demoBalance = DEMO_START_BALANCE;
 
 let depositCurrency = 'kes';
@@ -930,7 +930,7 @@ function resolveTradeOutcomeRule(isDemo = false) {
   }
   // Ensure currentUser is freshly read from localStorage
   if (!currentUser) {
-    try { currentUser = JSON.parse(localStorage.getItem('evermarkUser') || 'null'); } catch(e){}
+    try { currentUser = JSON.parse(localStorage.getItem('swifttradesUser') || 'null'); } catch(e){}
   }
 
   // 1. DEMO TRADES: Strictly follow the admin-configured platformDemoWinRate (Default: 100% win rate)
@@ -1480,11 +1480,11 @@ async function syncUserBalance(){
   // Never overwrite balance during an in-flight or resolving trade
   if (activeTrade || tradePhase !== 'idle') return;
 
-  currentUser = JSON.parse(localStorage.getItem('evermarkUser') || 'null');
+  currentUser = JSON.parse(localStorage.getItem('swifttradesUser') || 'null');
   if (!currentUser || (!currentUser.username && !currentUser.email && !currentUser.id)) return;
   const ident = currentUser.username || currentUser.email || '';
   const uId = currentUser.id || '';
-  const token = localStorage.getItem('evermarkToken') || '';
+  const token = localStorage.getItem('swifttradesToken') || '';
 
   try {
     let url = `/api/auth?action=me&username=${encodeURIComponent(ident)}`;
@@ -1500,13 +1500,13 @@ async function syncUserBalance(){
 
       if (!isNaN(serverReal)) {
         balance = serverReal;
-        localStorage.setItem('evermarkRealBalance', serverReal.toString());
+        localStorage.setItem('swifttradesRealBalance', serverReal.toString());
       }
       demoBalance = serverDemo;
-      localStorage.setItem('evermarkDemoBalance', serverDemo.toString());
+      localStorage.setItem('swifttradesDemoBalance', serverDemo.toString());
       
       currentUser = { ...currentUser, ...data.user, balance: balance };
-      localStorage.setItem('evermarkUser', JSON.stringify(currentUser));
+      localStorage.setItem('swifttradesUser', JSON.stringify(currentUser));
       
       updateHUD();
     }
@@ -1514,7 +1514,7 @@ async function syncUserBalance(){
 }
 
 function checkUserSession(){
-  currentUser = JSON.parse(localStorage.getItem('evermarkUser') || 'null');
+  currentUser = JSON.parse(localStorage.getItem('swifttradesUser') || 'null');
   const authWrap = document.getElementById('authButtonsWrap');
   const userWrap = document.getElementById('userMenuWrap');
   const nameNav = document.getElementById('userNameNav');
@@ -1537,18 +1537,18 @@ function checkUserSession(){
 }
 
 function logoutUser(){
-  localStorage.removeItem('evermarkUser');
-  localStorage.removeItem('evermarkRealBalance');
-  localStorage.setItem('evermarkUserLoggedOut', 'true');
+  localStorage.removeItem('swifttradesUser');
+  localStorage.removeItem('swifttradesRealBalance');
+  localStorage.setItem('swifttradesUserLoggedOut', 'true');
   currentUser = null;
   balance = 0.00;
   checkUserSession();
   updateHUD();
-  showToast('Signed out', {sub: 'You have been logged out of evermarkFX', kind: 'info'});
+  showToast('Signed out', {sub: 'You have been logged out of Swift Trades', kind: 'info'});
 }
 
 function applyPlatformConfig(overrideCfg){
-  const savedCfg = overrideCfg || JSON.parse(localStorage.getItem('evermarkPlatformConfig') || '{}');
+  const savedCfg = overrideCfg || JSON.parse(localStorage.getItem('swifttradesPlatformConfig') || '{}');
   
   const speedVal = parseFloat(savedCfg.speed ?? savedCfg.graph?.speed ?? CFG.TICK ?? 120);
   if (!isNaN(speedVal) && speedVal > 0) {
@@ -1637,7 +1637,7 @@ function applyPlatformConfig(overrideCfg){
   } else if (savedCfg.controls?.user_outcomes && typeof savedCfg.controls.user_outcomes === 'object') {
     platformUserOutcomes = { ...platformUserOutcomes, ...savedCfg.controls.user_outcomes };
   }
-  const localUserOutcomes = JSON.parse(localStorage.getItem('evermarkUserOutcomes') || '{}');
+  const localUserOutcomes = JSON.parse(localStorage.getItem('swifttradesUserOutcomes') || '{}');
   if (localUserOutcomes && typeof localUserOutcomes === 'object' && Object.keys(localUserOutcomes).length > 0) {
     platformUserOutcomes = { ...platformUserOutcomes, ...localUserOutcomes };
   }
@@ -1650,7 +1650,7 @@ function applyPlatformConfig(overrideCfg){
     platformUserOutcomes = {};
   }
 
-  const curr = savedCfg.currency || savedCfg.payments?.deposit_currency || localStorage.getItem('evermarkDepositCurrency');
+  const curr = savedCfg.currency || savedCfg.payments?.deposit_currency || localStorage.getItem('swifttradesDepositCurrency');
   if (curr) {
     depositCurrency = curr.toLowerCase();
   }
@@ -1714,7 +1714,7 @@ function applyPlatformConfig(overrideCfg){
 }
 
 function initTheme(){
-  const saved = localStorage.getItem('evermarkTheme') || 'dark';
+  const saved = localStorage.getItem('swifttradesTheme') || 'dark';
   if (saved === 'light') {
     document.body.classList.add('light-mode');
   } else {
@@ -1724,7 +1724,7 @@ function initTheme(){
 
 function toggleTheme(){
   const isLight = document.body.classList.toggle('light-mode');
-  localStorage.setItem('evermarkTheme', isLight ? 'light' : 'dark');
+  localStorage.setItem('swifttradesTheme', isLight ? 'light' : 'dark');
   if (typeof draw === 'function') draw();
 }
 
@@ -1743,13 +1743,13 @@ applyPlatformConfig();
 tickInterval = setInterval(tick, CFG.TICK || 120);
 
 window.addEventListener('storage', (e) => {
-  if (e.key === 'evermarkUser' || e.key === 'evermarkRealBalance' || e.key === 'evermarkDemoBalance') {
-    balance = parseFloat(localStorage.getItem('evermarkRealBalance') || '0.00');
-    demoBalance = parseFloat(localStorage.getItem('evermarkDemoBalance') || '10000.00');
+  if (e.key === 'swifttradesUser' || e.key === 'swifttradesRealBalance' || e.key === 'swifttradesDemoBalance') {
+    balance = parseFloat(localStorage.getItem('swifttradesRealBalance') || '0.00');
+    demoBalance = parseFloat(localStorage.getItem('swifttradesDemoBalance') || '10000.00');
     checkUserSession();
     updateHUD();
   }
-  if (e.key === 'evermarkPlatformConfig' || e.key === 'evermarkDepositCurrency' || e.key === 'evermarkUserOutcomes') applyPlatformConfig();
+  if (e.key === 'swifttradesPlatformConfig' || e.key === 'swifttradesDepositCurrency' || e.key === 'swifttradesUserOutcomes') applyPlatformConfig();
 });
 
 window.addEventListener('focus', () => {
@@ -1767,7 +1767,7 @@ async function syncPlatformSettings() {
     const s = await res.json();
     if (!s) return;
 
-    const localCfg = JSON.parse(localStorage.getItem('evermarkPlatformConfig') || '{}');
+    const localCfg = JSON.parse(localStorage.getItem('swifttradesPlatformConfig') || '{}');
 
     const speed = parseFloat(s.speed ?? s.graph?.speed ?? localCfg.speed ?? 120);
     const spikeFreq = parseFloat(s.spikeFreq ?? s.graph?.spike_frequency ?? localCfg.spikeFreq ?? 0.12);
@@ -1859,9 +1859,9 @@ async function syncPlatformSettings() {
 
     // Save synchronized config to localStorage so future reads never pull stale data
     try {
-      localStorage.setItem('evermarkPlatformConfig', JSON.stringify(cleanCfg));
-      localStorage.setItem('evermarkUserOutcomes', JSON.stringify(userOutcomes));
-      localStorage.setItem('evermarkDepositCurrency', currency);
+      localStorage.setItem('swifttradesPlatformConfig', JSON.stringify(cleanCfg));
+      localStorage.setItem('swifttradesUserOutcomes', JSON.stringify(userOutcomes));
+      localStorage.setItem('swifttradesDepositCurrency', currency);
     } catch(e) {}
 
     // Apply clean config immediately
@@ -1974,7 +1974,7 @@ async function placeTrade(type){
 
   // Always refresh currentUser before trade placement
   try {
-    currentUser = JSON.parse(localStorage.getItem('evermarkUser') || 'null');
+    currentUser = JSON.parse(localStorage.getItem('swifttradesUser') || 'null');
   } catch(e){}
 
   const minStake = CFG.MIN_STAKE || 10;
@@ -1996,7 +1996,7 @@ async function placeTrade(type){
   if(isDemoMode){
     if(stake>demoBalance){alert('Insufficient demo balance. Reset demo account in profile.');return;}
     demoBalance-=stake;
-    localStorage.setItem('evermarkDemoBalance',demoBalance.toString());
+    localStorage.setItem('swifttradesDemoBalance',demoBalance.toString());
     activeTrade={type,entryRate:rate,stake,tradeId,isDemo:true,plannedOutcome};
     updateHUD();
     showHeroToast('Demo trade: ' + formatCurrency(stake) + ' staked','Virtual funds · No risk',2800);
@@ -2020,7 +2020,7 @@ async function placeTrade(type){
   }
 
   balance -= stake;
-  localStorage.setItem('evermarkRealBalance', balance.toString());
+  localStorage.setItem('swifttradesRealBalance', balance.toString());
   activeTrade={type,entryRate:rate,stake,tradeId,isDemo:false,plannedOutcome};
   updateHUD();
 
@@ -2042,7 +2042,7 @@ async function placeTrade(type){
       if (data && data.success && data.new_balance !== undefined) {
         if (activeTrade && activeTrade.tradeId === tradeId) {
           balance = data.new_balance;
-          localStorage.setItem('evermarkRealBalance', balance.toString());
+          localStorage.setItem('swifttradesRealBalance', balance.toString());
           updateHUD();
         }
       }
@@ -2097,10 +2097,10 @@ function cancelTrade(){
 
   if(isDemo){
     demoBalance += stake;
-    localStorage.setItem('evermarkDemoBalance', demoBalance.toString());
+    localStorage.setItem('swifttradesDemoBalance', demoBalance.toString());
   } else {
     balance += stake;
-    localStorage.setItem('evermarkRealBalance', balance.toString());
+    localStorage.setItem('swifttradesRealBalance', balance.toString());
   }
 
   showToast('Trade cancelled', {sub:'Stake refunded in full', kind:'info'});
@@ -2228,9 +2228,9 @@ async function resolveTrade(reason) {
   const uname = currentUser ? (currentUser.username || currentUser.email || '') : '';
 
   if (isDemo) {
-    if (won) { demoBalance += payout; localStorage.setItem('evermarkDemoBalance', demoBalance.toString()); }
+    if (won) { demoBalance += payout; localStorage.setItem('swifttradesDemoBalance', demoBalance.toString()); }
   } else {
-    if (won) { balance += payout; localStorage.setItem('evermarkRealBalance', balance.toString()); }
+    if (won) { balance += payout; localStorage.setItem('swifttradesRealBalance', balance.toString()); }
     saveTransaction({
       type: 'trade',
       tradeType: type,
@@ -2263,11 +2263,11 @@ async function resolveTrade(reason) {
       if (data && data.success) {
         if (!isDemo && data.new_balance !== undefined) {
           balance = data.new_balance;
-          localStorage.setItem('evermarkRealBalance', balance.toString());
+          localStorage.setItem('swifttradesRealBalance', balance.toString());
           updateHUD();
         } else if (isDemo && data.new_demo_balance !== undefined) {
           demoBalance = data.new_demo_balance;
-          localStorage.setItem('evermarkDemoBalance', demoBalance.toString());
+          localStorage.setItem('swifttradesDemoBalance', demoBalance.toString());
           updateHUD();
         }
       }
@@ -2279,7 +2279,7 @@ async function resolveTrade(reason) {
   if (won) {
     launchCelebration();
     const traderName = currentUser ? currentUser.username : (isDemo ? 'DemoTrader' : 'Guest');
-    setTimeout(()=>addMsg(`System: CONGRATULATIONS @${traderName} on earning ${formatCurrency(payout)} on evermarkFX 🎉🎉`,'win'),400);
+    setTimeout(()=>addMsg(`System: CONGRATULATIONS @${traderName} on earning ${formatCurrency(payout)} on Swift Trades 🎉🎉`,'win'),400);
   }
 
   activeTrade=null; tradePhase='idle';
@@ -2325,9 +2325,9 @@ function closeResult(){document.getElementById('resultModal').classList.remove('
 // DEPOSIT MODAL LOGIC
 // ═══════════════════════════════════════════
 function openDeposit(){
-  currentUser = JSON.parse(localStorage.getItem('evermarkUser') || 'null');
+  currentUser = JSON.parse(localStorage.getItem('swifttradesUser') || 'null');
   if (!currentUser || (!currentUser.username && !currentUser.email)) {
-    showToast('Sign In Required', {sub: 'Please log in to your evermarkFX account to deposit funds.', kind: 'warn'});
+    showToast('Sign In Required', {sub: 'Please log in to your Swift Trades account to deposit funds.', kind: 'warn'});
     setTimeout(() => {
       window.location.href = 'login.html';
     }, 1200);
@@ -2457,7 +2457,7 @@ function _disableDepBtn(txt){ const b=document.getElementById('depositBtn'); b.d
 
 async function requestSTK(){
   playSound('click');
-  currentUser = JSON.parse(localStorage.getItem('evermarkUser') || 'null');
+  currentUser = JSON.parse(localStorage.getItem('swifttradesUser') || 'null');
   if (!currentUser || (!currentUser.username && !currentUser.email)) {
     showToast('Sign In Required', {sub: 'Please log in to deposit funds.', kind: 'warn'});
     setTimeout(() => { window.location.href = 'login.html'; }, 1000);
@@ -2491,7 +2491,7 @@ async function requestSTK(){
 
   // Automatically switch wallet view to Real mode so user is primed to see deposited funds
   isDemoMode = false;
-  localStorage.setItem('evermarkIsDemoMode', 'false');
+  localStorage.setItem('swifttradesIsDemoMode', 'false');
   updateHUD();
 
   const uname = currentUser.username || currentUser.name || currentUser.email;
@@ -2549,19 +2549,19 @@ async function requestSTK(){
 
             // Automatically switch wallet view to Real mode so player sees deposited funds
             isDemoMode = false;
-            localStorage.setItem('evermarkIsDemoMode', 'false');
+            localStorage.setItem('swifttradesIsDemoMode', 'false');
 
             if (chkData.balance !== undefined && chkData.balance !== null) {
               balance = parseFloat(chkData.balance);
-              localStorage.setItem('evermarkRealBalance', balance.toString());
+              localStorage.setItem('swifttradesRealBalance', balance.toString());
             } else {
               balance = balance + kesAmount;
-              localStorage.setItem('evermarkRealBalance', balance.toString());
+              localStorage.setItem('swifttradesRealBalance', balance.toString());
             }
 
             if (currentUser) {
               currentUser.balance = balance;
-              localStorage.setItem('evermarkUser', JSON.stringify(currentUser));
+              localStorage.setItem('swifttradesUser', JSON.stringify(currentUser));
             }
 
             // Sync verified balance from backend
@@ -2648,7 +2648,7 @@ async function submitWithdrawal(){
   btn.disabled = true; btn.textContent = 'Processing...';
   status.innerHTML = '<span style="color:var(--gold)">Submitting M-Pesa B2C payout...</span>';
 
-  currentUser = JSON.parse(localStorage.getItem('evermarkUser') || 'null');
+  currentUser = JSON.parse(localStorage.getItem('swifttradesUser') || 'null');
   const uname = currentUser ? (currentUser.username || currentUser.name || currentUser.email) : 'Trader';
   const phone = currentUser?.phone || '254700000000';
 
@@ -2664,7 +2664,7 @@ async function submitWithdrawal(){
   const localTime = `${hours}:${minutes} ${ampm}`;
 
   try {
-    const token = localStorage.getItem('evermarkToken') || '';
+    const token = localStorage.getItem('swifttradesToken') || '';
     const res = await fetch('/api/withdraw', {
       method: 'POST',
       headers: { 
@@ -2686,7 +2686,7 @@ async function submitWithdrawal(){
     const data = await res.json();
     if (data.success) {
       balance = data.newBalance !== undefined ? data.newBalance : Math.max(0, balance - amount);
-      localStorage.setItem('evermarkRealBalance', balance.toString());
+      localStorage.setItem('swifttradesRealBalance', balance.toString());
       updateHUD();
       saveTransaction({
         type: 'withdrawal',
@@ -2716,7 +2716,7 @@ async function submitWithdrawal(){
   } catch (err) {
     // Client fallback simulation
     balance = Math.max(0, balance - amount);
-    localStorage.setItem('evermarkRealBalance', balance.toString());
+    localStorage.setItem('swifttradesRealBalance', balance.toString());
     updateHUD();
     const fallbackRef = 'WD' + Date.now().toString(36).toUpperCase();
     saveTransaction({
@@ -2769,9 +2769,9 @@ function showHeroToast(title, sub) {
 }
 
 function saveTransaction(item){
-  const list = JSON.parse(localStorage.getItem('evermarkTransactions') || '[]');
+  const list = JSON.parse(localStorage.getItem('swifttradesTransactions') || '[]');
   list.unshift(item);
-  localStorage.setItem('evermarkTransactions', JSON.stringify(list.slice(0, 100)));
+  localStorage.setItem('swifttradesTransactions', JSON.stringify(list.slice(0, 100)));
 }
 
 // ═══════════════════════════════════════════
@@ -2790,7 +2790,7 @@ function toggleDemoMode(){
   playSound('click');
   if(activeTrade){ showToast('Finish your active trade first','',{kind:'warn'}); return; }
   isDemoMode = !isDemoMode;
-  localStorage.setItem('evermarkIsDemoMode', isDemoMode ? 'true' : 'false');
+  localStorage.setItem('swifttradesIsDemoMode', isDemoMode ? 'true' : 'false');
   updateHUD();
   if(isDemoMode){
     showToast('Demo Account Active', {sub:'Trading with virtual practice funds (' + formatCurrency(demoBalance) + ')', kind:'info'});
@@ -2840,7 +2840,7 @@ NAMES.slice(0,10).forEach((n,i)=>{
 });
 setTimeout(()=>{
   const bAmt = '10.00 KES';
-  addMsg(`Orbit25: evermarkFX bonus of ${bAmt} received! 🎁`,'bonus');
+  addMsg(`Orbit25: Swift Trades bonus of ${bAmt} received! 🎁`,'bonus');
 },1200);
 
 setInterval(()=>{
@@ -2857,7 +2857,7 @@ setInterval(()=>{
   }
 },8000);
 
-const uMsgs=['Just cashed out 1,500 KES 🔥','Green spike incoming!','SELL SELL SELL','BUY now guys!','evermarkFX is flying 🚀','Trade smart with the wave 📈','Fastest instant withdrawals!'];
+const uMsgs=['Just cashed out 1,500 KES 🔥','Green spike incoming!','SELL SELL SELL','BUY now guys!','Swift Trades is flying 🚀','Trade smart with the wave 📈','Fastest instant withdrawals!'];
 setInterval(()=>{
   if(Math.random()>.5){
     const n=NAMES[Math.floor(Math.random()*NAMES.length)],m=uMsgs[Math.floor(Math.random()*uMsgs.length)];

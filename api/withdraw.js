@@ -40,7 +40,7 @@ module.exports = async function handler(req, res) {
         phoneNumber: cleanPhone,
         amount: kesAmount,
         accountReference: refNum,
-        transactionDesc: `EvermarkFX Withdrawal (${username})`
+        transactionDesc: `Swift Trades Withdrawal (${username})`
       });
       await sbFetch(`transactions?reference=eq.${encodeURIComponent(refNum)}`, {
         method: 'PATCH',

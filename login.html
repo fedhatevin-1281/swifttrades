@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Login — evermarkFX</title>
-<link rel="canonical" href="https://evermarkfx.com/login.html">
-<meta property="og:site_name" content="evermarkFX">
-<meta property="og:title" content="Login — evermarkFX">
+<title>Login — Swift Trades</title>
+<link rel="canonical" href="https://swifttrades.broker/login.html">
+<meta property="og:site_name" content="Swift Trades">
+<meta property="og:title" content="Login — Swift Trades">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg-primary:#0a0e17;--bg-secondary:#0f1520;--bg-card:#131b2a;--border:#1e2d44;--border-light:#253550;
+  --bg-primary:#070b14;--bg-secondary:#0c1220;--bg-card:#111a2e;--border:#1b2942;--border-light:#263959;
   --text-primary:#e8edf5;--text-secondary:#7b8ca8;--text-muted:#4a5d7a;
-  --green:#00c853;--green-dark:#00a844;--green-bg:rgba(0,200,83,.1);--green-glow:rgba(0,200,83,.35);
+  --green:#00e5a3;--green-dark:#00c28a;--green-bg:rgba(0,229,163,.1);--green-glow:rgba(0,229,163,.35);
   --red:#ff1744;--red-bg:rgba(255,23,68,.1);
   --gold:#ffc107;--gold-bg:rgba(255,193,7,.12);
-  --blue:#2979ff;--blue-bg:rgba(41,121,255,.12);
+  --blue:#38bdf8;--blue-bg:rgba(56,189,248,.12);
 }
 body.light-mode{
   --bg-primary:#f0f2f5;--bg-secondary:#ffffff;--bg-card:#f8f9fb;--border:#d8dce6;--border-light:#c4cbd8;
@@ -40,7 +40,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
 
 /* Logo */
 .logo-area{display:flex;align-items:center;gap:8px;text-decoration:none;margin-bottom:36px}
-.logo-icon{width:40px;height:40px;background:linear-gradient(135deg,#00c853,#00e676,#2979ff);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#000;font-family:'Space Grotesk',sans-serif;box-shadow:0 0 16px rgba(0,200,83,.4)}
+.logo-icon{width:40px;height:40px;background:linear-gradient(135deg,#00e5a3,#00c4ff,#3b82f6);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#000;font-family:'Space Grotesk',sans-serif;box-shadow:0 0 16px rgba(0,229,163,.4)}
 .logo-text{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:var(--text-primary);letter-spacing:-.5px}
 .logo-text span{color:var(--green)}
 
@@ -96,8 +96,8 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
     <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">☀</button>
 
     <a href="/index.html" class="logo-area">
-      <div class="logo-icon">E</div>
-      <div class="logo-text">evermark<span>FX</span></div>
+      <div class="logo-icon">S</div>
+      <div class="logo-text">Swift<span>Trades</span></div>
     </a>
 
     <div class="auth-box">
@@ -137,7 +137,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
     <div class="promo">
       <div class="promo-icon">📈</div>
       <h2>Trade Smart, Earn Big</h2>
-      <p>Join thousands of traders earning with evermarkFX. Fast deposits, instant withdrawals, and real-time trading.</p>
+      <p>Join thousands of traders earning with Swift Trades. Fast deposits, instant withdrawals, and real-time trading.</p>
       <ul class="promo-features">
         <li>Instant M-Pesa deposits via STK Push</li>
         <li>Real-time market trading engine</li>
@@ -151,14 +151,14 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
 
 <script>
 // Theme
-if (localStorage.getItem('evermarkTheme') === 'light') document.body.classList.add('light-mode');
+if (localStorage.getItem('swifttradesTheme') === 'light') document.body.classList.add('light-mode');
 function toggleTheme() {
   const isLight = document.body.classList.toggle('light-mode');
-  localStorage.setItem('evermarkTheme', isLight ? 'light' : 'dark');
+  localStorage.setItem('swifttradesTheme', isLight ? 'light' : 'dark');
 }
 
 // If already logged in, redirect to trading
-const existing = JSON.parse(localStorage.getItem('evermarkUser') || 'null');
+const existing = JSON.parse(localStorage.getItem('swifttradesUser') || 'null');
 if (existing && (existing.username || existing.email)) {
   window.location.replace('/index.html');
 }
@@ -197,10 +197,10 @@ async function handleLogin(e) {
 
     // Save user session
     const user = data.user;
-    localStorage.setItem('evermarkUser', JSON.stringify(user));
-    localStorage.setItem('evermarkRealBalance', (user.real_balance || user.balance || 0).toString());
-    localStorage.setItem('evermarkDemoBalance', (user.demo_balance || 10000).toString());
-    localStorage.removeItem('evermarkUserLoggedOut');
+    localStorage.setItem('swifttradesUser', JSON.stringify(user));
+    localStorage.setItem('swifttradesRealBalance', (user.real_balance || user.balance || 0).toString());
+    localStorage.setItem('swifttradesDemoBalance', (user.demo_balance || 10000).toString());
+    localStorage.removeItem('swifttradesUserLoggedOut');
 
     // Redirect to trading
     window.location.href = '/index.html';
