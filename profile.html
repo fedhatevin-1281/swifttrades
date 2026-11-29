@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>My Profile — Swift Trades</title>
+<link rel="canonical" href="https://swifttrades.broker/profile.html">
+<meta property="og:site_name" content="Swift Trades">
+<meta property="og:title" content="My Profile — Swift Trades">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-primary:#0a0e17;--bg-secondary:#0f1520;--bg-card:#131b2a;--border:#1e2d44;--border-light:#253550;
+  --text-primary:#e8edf5;--text-secondary:#7b8ca8;--text-muted:#4a5d7a;
+  --green:#00c853;--green-dark:#00a844;--green-bg:rgba(0,200,83,.08);
+  --red:#ff1744;--red-bg:rgba(255,23,68,.08);
+  --gold:#ffc107;--gold-bg:rgba(255,193,7,.1);
+  --blue:#2979ff;
+}
+body.light-mode{
+  --bg-primary:#f0f2f5;--bg-secondary:#ffffff;--bg-card:#f8f9fb;--border:#d8dce6;--border-light:#c4cbd8;
+  --text-primary:#1a1d26;--text-secondary:#4a5568;--text-muted:#8896ab;
+  --green:#00b84a;--green-dark:#009a3e;--green-bg:rgba(0,184,74,.1);
+  --red:#e0143c;--red-bg:rgba(224,20,60,.08);
+  --gold:#e6a800;--gold-bg:rgba(230,168,0,.1);
+  --blue:#1a6dff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);color:var(--text-primary);min-height:100vh;transition:background .3s,color .3s}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg-secondary)}::-webkit-scrollbar-thumb{background:var(--border-light);border-radius:3px}
+
+/* Header */
+.header{height:56px;background:var(--bg-secondary);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:12px;position:sticky;top:0;z-index:50}
+.header-left{display:flex;align-items:center;gap:12px}
+.logo-area{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#00c853,#2979ff);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:#fff}
+.logo-text{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;color:var(--text-primary);letter-spacing:-.5px}
+.logo-text span{color:var(--green)}
+.nav-sep{width:1px;height:24px;background:var(--border);margin:0 8px}
+.page-title{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--text-secondary)}
+
+.header-right{display:flex;align-items:center;gap:10px}
+.btn-sm{padding:7px 13px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:all .2s}
+.btn-sm:hover{border-color:var(--border-light);background:var(--bg-secondary)}
+.theme-toggle{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--text-secondary);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px}
+.theme-toggle:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Layout */
+.container{max-width:900px;margin:0 auto;padding:24px 18px}
+.content-wrap{display:grid;grid-template-columns:280px 1fr;gap:24px}
+@media(max-width:768px){
+  .content-wrap{grid-template-columns:1fr}
+}
+
+/* Sidebar */
+.sidebar{display:flex;flex-direction:column;gap:16px}
+.profile-card{background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center}
+.profile-avatar{width:72px;height:72px;background:linear-gradient(135deg,#00c853,#2979ff);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 12px;color:#fff;font-weight:700}
+.profile-name{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;margin-bottom:4px}
+.profile-status{font-size:12px;color:var(--text-secondary);margin-bottom:16px}
+.profile-status-badge{display:inline-flex;align-items:center;gap:5px;background:var(--green-bg);border:1px solid rgba(0,200,83,.3);color:var(--green);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600}
+
+.nav-menu{display:flex;flex-direction:column;gap:4px}
+.nav-link{padding:11px 14px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--text-secondary);font-size:12px;font-weight:600;cursor:pointer;text-align:left;text-decoration:none;transition:all .2s;display:flex;align-items:center;gap:8px}
+.nav-link:hover{background:var(--bg-card);color:var(--text-primary)}
+.nav-link.active{background:var(--green-bg);color:var(--green);border-color:rgba(0,200,83,.3)}
+.nav-link svg{width:16px;height:16px;stroke-width:2}
+
+/* Main Content */
+.main{display:flex;flex-direction:column;gap:20px}
+.card{background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:20px}
+.card-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.card-title{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--text-primary)}
+.card-sub{font-size:12px;color:var(--text-secondary)}
+
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){
+  .info-grid{grid-template-columns:1fr}
+}
+
+.info-field{display:flex;flex-direction:column;gap:6px}
+.info-label{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);font-weight:700}
+.info-value{font-size:14px;color:var(--text-primary);font-family:'JetBrains Mono',monospace}
+.info-value.text{font-family:'Plus Jakarta Sans',sans-serif}
+
+/* Forms */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){
+  .form-grid{grid-template-columns:1fr}
+}
+
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.5px}
+.input{width:100%;padding:11px 13px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);font-family:inherit;font-size:13px;outline:none;transition:border-color .2s}
+.input:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(0,200,83,.15)}
+.input:disabled{background:var(--bg-primary);color:var(--text-muted);cursor:not-allowed}
+
+.btn{width:100%;padding:11px 16px;border-radius:8px;border:none;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-green{background:var(--green);color:#000}
+.btn-green:hover{background:var(--green-dark)}
+.btn-green:disabled{opacity:.5;cursor:not-allowed}
+.btn-secondary{background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--bg-primary);border-color:var(--border-light)}
+.btn-row{display:flex;gap:12px}
+.btn-row .btn{flex:1}
+
+.msg{padding:12px 14px;border-radius:8px;font-size:12px;font-weight:600;margin-bottom:16px;display:none;border:1px solid;line-height:1.5}
+.msg.error{background:var(--red-bg);color:var(--red);border-color:rgba(255,23,68,.3)}
+.msg.success{background:var(--green-bg);color:var(--green);border-color:rgba(0,200,83,.3)}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:12px;flex-wrap:wrap}
+.tab-btn{padding:8px 14px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--text-secondary);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s}
+.tab-btn:hover{color:var(--text-primary)}
+.tab-btn.active{background:var(--green-bg);color:var(--green);border-color:rgba(0,200,83,.3)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* Stats */
+.stats-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat-item{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:14px}
+.stat-label{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);font-weight:700;margin-bottom:4px}
+.stat-value{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--text-primary)}
+
+.spinner{width:14px;height:14px;border:2px solid rgba(0,0,0,.2);border-top-color:#000;border-radius:50%;animation:spin .6s linear infinite;display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Divider */
+.divider{height:1px;background:var(--border);margin:16px 0}
+
+/* Copy button */
+.copy-btn{cursor:pointer;opacity:.6;transition:opacity .2s}
+.copy-btn:hover{opacity:1}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-left">
+    <a href="/index.html" class="logo-area">
+      <div class="logo-icon">S</div>
+      <div class="logo-text">Swift<span>Trades</span></div>
+    </a>
+    <div class="nav-sep"></div>
+    <div class="page-title">My Profile</div>
+  </div>
+  <div class="header-right">
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">☀</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="content-wrap">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="profile-card">
+        <div class="profile-avatar" id="profileAvatar">👤</div>
+        <div class="profile-name" id="profileName">Loading...</div>
+        <div class="profile-status">
+          <div class="profile-status-badge" id="profileStatus">
+            <span style="display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;"></span>
+            Active
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-link active" onclick="switchTab(event, 'overview')" data-tab="overview">
+          <svg fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2"/></svg>
+          Overview
+        </button>
+        <button class="nav-link" onclick="switchTab(event, 'account')" data-tab="account">
+          <svg fill="none" viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8M20 21v-2a6 6 0 00-6-6H10a6 6 0 00-6 6v2" stroke="currentColor"/></svg>
+          Account Info
+        </button>
+        <button class="nav-link" onclick="switchTab(event, 'security')" data-tab="security">
+          <svg fill="none" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" stroke="currentColor"/></svg>
+          Security
+        </button>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+      <!-- Overview Tab -->
+      <div id="overview" class="tab-panel active">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Trading Summary</div>
+              <div class="card-sub">Your account statistics</div>
+            </div>
+          </div>
+          <div class="stats-row">
+            <div class="stat-item">
+              <div class="stat-label">Total Balance</div>
+              <div class="stat-value" id="totalBalance">KES 0.00</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Demo Balance</div>
+              <div class="stat-value" id="demoBalance">KES 10,000.00</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Account Status</div>
+              <div class="stat-value" id="accountStatus" style="color:var(--green)">Active</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Member Since</div>
+              <div class="stat-value" id="memberSince">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Quick Actions</div>
+              <div class="card-sub">Access common features</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <button class="btn btn-green" onclick="navigateTo('/index.html')">
+              <span>→ Back to Trading</span>
+            </button>
+            <button class="btn btn-secondary" onclick="navigateTo('/login.html')">
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Account Info Tab -->
+      <div id="account" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Account Information</div>
+              <div class="card-sub">View and manage your profile details</div>
+            </div>
+            <button class="btn-sm" onclick="toggleEditMode()" id="editToggle">✎ Edit</button>
+          </div>
+
+          <div id="viewMode">
+            <div class="info-grid">
+              <div class="info-field">
+                <div class="info-label">Username</div>
+                <div class="info-value text" id="displayUsername">—</div>
+              </div>
+              <div class="info-field">
+                <div class="info-label">Email</div>
+                <div class="info-value text" id="displayEmail">—</div>
+              </div>
+              <div class="info-field">
+                <div class="info-label">Phone Number</div>
+                <div class="info-value text" id="displayPhone">—</div>
+              </div>
+              <div class="info-field">
+                <div class="info-label">Account Type</div>
+                <div class="info-value text" id="displayType">Trading Account</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="editMode" style="display:none">
+            <div class="msg" id="editMsg"></div>
+            <form id="editForm" onsubmit="handleUpdateProfile(event)">
+              <div class="form-grid">
+                <div class="field">
+                  <label>Username</label>
+                  <input class="input" type="text" id="editUsername" disabled placeholder="Your username">
+                </div>
+                <div class="field">
+                  <label>Phone Number</label>
+                  <input class="input" type="tel" id="editPhone" placeholder="Your M-Pesa number">
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>Email (optional)</label>
+                  <input class="input" type="email" id="editEmail" placeholder="you@example.com">
+                </div>
+                <div style="display:flex;gap:12px;align-items:flex-end">
+                  <button type="submit" class="btn btn-green" style="flex:1" id="saveBtn">Save Changes</button>
+                  <button type="button" class="btn btn-secondary" style="flex:1;width:auto" onclick="toggleEditMode()">Cancel</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Tab -->
+      <div id="security" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Security Settings</div>
+              <div class="card-sub">Manage your account security</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="padding:14px;background:var(--bg-card);border-radius:8px;border:1px solid var(--border)">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+                <div>
+                  <div style="font-weight:600;font-size:13px;margin-bottom:2px">Account Password</div>
+                  <div style="font-size:11px;color:var(--text-muted)">Password protection for your account</div>
+                </div>
+                <button class="btn-sm" onclick="alert('Contact support to change your password')">Change</button>
+              </div>
+            </div>
+
+            <div style="padding:14px;background:var(--bg-card);border-radius:8px;border:1px solid var(--border)">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+                <div>
+                  <div style="font-weight:600;font-size:13px;margin-bottom:2px">Two-Factor Authentication</div>
+                  <div style="font-size:11px;color:var(--text-muted)">Add an extra layer of security to your account</div>
+                </div>
+                <button class="btn-sm" onclick="alert('2FA coming soon!')">Enable</button>
+              </div>
+            </div>
+
+            <div style="padding:14px;background:var(--bg-card);border-radius:8px;border:1px solid var(--border)">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+                <div>
+                  <div style="font-weight:600;font-size:13px;margin-bottom:2px">Account Deletion</div>
+                  <div style="font-size:11px;color:var(--text-muted)">Permanently delete your Swift Trades account</div>
+                </div>
+                <button class="btn-sm" style="border-color:rgba(255,23,68,.3);color:var(--red)" onclick="alert('Contact support for account deletion')">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Login History</div>
+              <div class="card-sub">Recent activity on your account</div>
+            </div>
+          </div>
+          <div style="text-align:center;padding:28px;color:var(--text-muted);font-size:12px">
+            Login history is available in your account dashboard
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Theme
+if (localStorage.getItem('swifttradesTheme') === 'light') document.body.classList.add('light-mode');
+function toggleTheme(){
+  const isLight=document.body.classList.toggle('light-mode');
+  localStorage.setItem('swifttradesTheme',isLight?'light':'dark');
+}
+
+// Redirect if not logged in
+function ensureLoggedIn(){
+  const user=JSON.parse(localStorage.getItem('swifttradesUser')||'null');
+  if(!user||(typeof user==='object'&&Object.keys(user).length===0)){
+    window.location.href='/login.html';
+  }
+  return user;
+}
+
+// Load user data
+function loadUserData(){
+  const user=ensureLoggedIn();
+  const realBal=parseFloat(localStorage.getItem('swifttradesRealBalance')||'0');
+  const demoBal=parseFloat(localStorage.getItem('swifttadesDemoBalance')||'10000');
+
+  document.getElementById('profileName').textContent=user.username||'User';
+  document.getElementById('profileAvatar').textContent=(user.username||'U').charAt(0).toUpperCase();
+  
+  document.getElementById('displayUsername').textContent=user.username||'—';
+  document.getElementById('displayEmail').textContent=user.email||'Not provided';
+  document.getElementById('displayPhone').textContent=user.phone||'—';
+  
+  document.getElementById('editUsername').value=user.username||'';
+  document.getElementById('editEmail').value=user.email||'';
+  document.getElementById('editPhone').value=user.phone||'';
+
+  document.getElementById('totalBalance').textContent='KES '+realBal.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById('demoBalance').textContent='KES '+demoBal.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  
+  if(user.created_at){
+    try{
+      const date=new Date(user.created_at);
+      document.getElementById('memberSince').textContent=date.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});
+    }catch(e){}
+  }
+}
+
+// Tab switching
+function switchTab(e,tabName){
+  document.querySelectorAll('.nav-link').forEach(btn=>btn.classList.remove('active'));
+  e.target.closest('.nav-link').classList.add('active');
+  
+  document.querySelectorAll('.tab-panel').forEach(panel=>panel.classList.remove('active'));
+  document.getElementById(tabName).classList.add('active');
+}
+
+// Edit mode toggle
+let editModeOn=false;
+function toggleEditMode(){
+  editModeOn=!editModeOn;
+  document.getElementById('viewMode').style.display=editModeOn?'none':'block';
+  document.getElementById('editMode').style.display=editModeOn?'block':'none';
+  document.getElementById('editToggle').textContent=editModeOn?'✕ Cancel':'✎ Edit';
+  document.getElementById('editMsg').style.display='none';
+  if(editModeOn){
+    document.getElementById('editPhone').focus();
+  }
+}
+
+// Update profile
+async function handleUpdateProfile(e){
+  e.preventDefault();
+  const msgEl=document.getElementById('editMsg');
+  const btn=document.getElementById('saveBtn');
+  msgEl.style.display='none';
+
+  const phone=document.getElementById('editPhone').value.trim();
+  const email=document.getElementById('editEmail').value.trim();
+
+  if(!phone){
+    showMsg(msgEl,'Please enter your phone number','error');
+    return;
+  }
+
+  btn.disabled=true;
+  btn.innerHTML='<div class="spinner" style="display:inline-block"></div> Saving...';
+
+  try{
+    const user=JSON.parse(localStorage.getItem('swifttradesUser')||'{}');
+    const res=await fetch('/api/settings',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        username:user.username,
+        phone:phone,
+        email:email
+      })
+    });
+
+    const data=await res.json();
+    
+    if(!res.ok||!data.success){
+      throw new Error(data.error||'Failed to update profile');
+    }
+
+    localStorage.setItem('swifttradesUser',JSON.stringify({...user,phone,email}));
+    showMsg(msgEl,'Profile updated successfully!','success');
+    
+    setTimeout(()=>{
+      toggleEditMode();
+      loadUserData();
+    },1500);
+  }catch(err){
+    showMsg(msgEl,err.message,'error');
+  }finally{
+    btn.disabled=false;
+    btn.textContent='Save Changes';
+  }
+}
+
+function showMsg(el,text,type){
+  el.textContent=text;
+  el.className='msg '+type;
+  el.style.display='block';
+}
+
+function navigateTo(url){
+  window.location.href=url;
+}
+
+// Initialize
+loadUserData();
+</script>
+</body>
+</html>
