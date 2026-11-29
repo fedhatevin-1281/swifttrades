@@ -1,0 +1,306 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                     SWIFT TRADES DEPOSIT FLOW ANALYSIS                        ║
+║                          Current State: BROKEN 🔴                             ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ CURRENT BROKEN FLOW
+═══════════════════════════════════════════════════════════════════════════════
+
+User Browser                 Server (Node.js)              Database (Supabase)
+─────────────────            ────────────────              ──────────────────
+
+[Click Deposit] 
+         │
+         ├──────────────────→ POST /api/stk-push 🔴
+         │
+         │ (BROKEN: Supabase not configured)
+         │ Returns: 503 "Supabase not configured"
+         │
+         ├─────────────────→ [Check status polling]
+         │
+         ├──────────────────→ GET /api/deposits?action=check 🔴
+         │
+         │ (BROKEN: Endpoint not registered in server.js)
+         │ Returns: 404 or no handler
+         │
+         └─────────────────→ [Polling times out after 90s]
+              Balance: UNCHANGED ❌
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ EXPECTED WORKING FLOW (What should happen)
+═══════════════════════════════════════════════════════════════════════════════
+
+USER BROWSER                 SERVER                       DATABASE
+─────────────                ──────                       ────────
+
+1. [Click Deposit]
+   │
+   ├──→ POST /api/stk-push                               
+   │    └─→ Create user (findOrCreateUser)
+   │    └─→ Create transaction (status=pending)  ────────→ INSERT transactions
+   │    └─→ Initiate MakamescoPay STK Push
+   │    ← Returns: { success: true, reference: "MK-..." }
+   │
+2. [STK Prompt shown on user's phone]
+   │
+3. [User enters M-Pesa PIN]
+   │
+4. [MakamescoPay processes payment]
+   │                                              ┌──────────────────────┐
+5. [MakamescoPay calls webhook]  ◄──────────────→│ WEBHOOK CALLBACK       │
+   │                             POST /api/      │ (should work but      │
+   │                            makamesco-webhook │  endpoint missing)   │
+   │                                              └──────────────────────┘
+   │
+   │                          ┌────────────────────────────────────┐
+   │                          │ WEBHOOK PROCESSING (In DB)         │
+   │                          │ 1. Find transaction by reference   │
+   │                          │ 2. Mark as 'completed'             │
+   │                          │ 3. Call adjust_user_balance() RPC  │
+   │                          │    └─→ real_balance += amount      │
+   │                          └────────────────────────────────────┘
+   │
+   │                                               UPDATE transactions
+   │                                                  │
+   │                                                  └─→ status='completed'
+   │
+   │                                               UPDATE users
+   │                                                  │
+   │                                                  └─→ real_balance += KES500
+   │
+6. [Frontend polling continues]
+   │
+   ├──→ GET /api/deposits?action=check&reference=...
+   │    ├─→ Query DB for transaction
+   │    ├─→ Get current user balance
+   │    ← Returns: { success: true, status: 'completed', balance: 1500 }
+   │
+7. [Update UI with new balance]
+   │
+   ├─→ localStorage.setItem('swifttradesRealBalance', '1500')
+   │
+   ├─→ updateHUD() → Dashboard displays: 1500 KES ✅
+   │
+   └─→ syncUserBalance() [secondary verification]
+       ├──→ GET /api/auth?action=me&username=...
+       │    ← Returns: { balance: 1500, demo_balance: 10000 }
+       │
+       └─→ Verify balance matches
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ BROKEN POINTS & FIXES
+═══════════════════════════════════════════════════════════════════════════════
+
+🔴 ISSUE #1: Supabase Not Configured
+   Location: .env
+   Current:  SUPABASE_URL=https://your-project-ref.supabase.co (PLACEHOLDER)
+   Impact:   ALL database operations fail with 503
+   Fix:      Add real Supabase credentials to .env
+
+   Code Path:
+   lib/supabase.js:isConfigured() 
+      → Checks if SUPABASE_URL && SUPABASE_KEY are set
+      → Returns false if placeholder values
+   api/stk-push.js:handler
+      → if (!isConfigured()) return res.status(503)...
+   Result:   ❌ Transaction never created
+
+
+🔴 ISSUE #2: Deposit Status Endpoint Missing
+   Location: server.js (missing route registration)
+   Current:  No handler for GET /api/deposits
+   Impact:   Status polling always fails (404 or no handler)
+   Fix:      Register /api/deposits route in server.js
+
+   Code Path:
+   index.html:4914
+      → fetch('/api/deposits?action=check&reference=...')
+      → Expects api/deposits.js to handle it
+   server.js:routing section
+      → No case for '/api/deposits'
+   Result:   ❌ Always returns 404, polling fails
+
+
+🔴 ISSUE #3: Webhook Field Name Mismatch
+   Location: api/makamesco-webhook.js:7-9
+   Current:  Looks for specific field names in payload
+   Impact:   If MakamescoPay uses different names, reference not found
+   Risk:     "Transaction not found" error, stays in pending
+   Fix:      Verify MakamescoPay webhook field names match
+
+   Expected Fields (one must exist):
+   - accountReference
+   - reference
+   - checkoutRequestId
+   - CheckoutRequestID
+
+   Code:
+   const ref = payload.accountReference || payload.reference || 
+               payload.checkoutRequestId || payload.CheckoutRequestID || '';
+   if (!ref) return res.status(400).json({ error: 'Missing reference' });
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ DATABASE STATE AFTER ISSUES
+═══════════════════════════════════════════════════════════════════════════════
+
+Issue #1 (Supabase not configured):
+┌─────────────────────────────────────┐
+│ users table                         │
+├─────────────────────────────────────┤
+│ username  │ real_balance │ status  │
+├───────────┼──────────────┼─────────┤
+│ trader1   │ 0.00         │ BROKEN  │  ← Balance never updates
+│ trader2   │ 0.00         │ BROKEN  │
+└─────────────────────────────────────┘
+
+┌──────────────────────────────────────────┐
+│ transactions table                       │
+├──────────────────────────────────────────┤
+│ reference │ type   │ amount │ status    │
+├───────────┼────────┼────────┼───────────┤
+│ (empty)   │ (none) │ (none) │ (empty)   │  ← No deposits recorded
+└──────────────────────────────────────────┘
+
+
+Issue #3 (Webhook callback but wrong field):
+┌──────────────────────────────────────────┐
+│ transactions table                       │
+├──────────────────────────────────────────┤
+│ reference  │ type   │ amount │ status    │
+├────────────┼────────┼────────┼───────────┤
+│ MK-123456  │ deposit│ 500.00 │ pending   │  ← STUCK HERE FOREVER
+└──────────────────────────────────────────┘
+
+What happened:
+1. Webhook received: { paymentRef: "ABC123", ... }
+2. Code looks for: accountReference, reference, checkoutRequestId
+3. None match "paymentRef"
+4. ref becomes empty string ""
+5. Transaction lookup fails
+6. Error logged but webhook returns 400
+7. MakamescoPay thinks callback failed
+8. Transaction NEVER marked as completed
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ BALANCE UPDATE CHAIN
+═══════════════════════════════════════════════════════════════════════════════
+
+After webhook marks transaction as completed, balance should update:
+
+STEP 1: Webhook RPC Call
+   complete_makamesco_deposit('MK-123456', 'ABC123')
+   ├─→ Find transaction in DB
+   ├─→ Verify status not already completed
+   ├─→ Call: adjust_user_balance('trader1', 500.00, false)
+   │   └─→ UPDATE users SET real_balance = real_balance + 500
+   │       WHERE username = 'trader1'
+   │
+   ├─→ Return new balance: 1500.00
+   └─→ Update transaction status = 'completed'
+
+STEP 2: Frontend Status Check
+   GET /api/deposits?action=check&reference=MK-123456
+   ├─→ Query: SELECT * FROM transactions WHERE reference='MK-123456'
+   ├─→ Find user balance: SELECT real_balance FROM users
+   │   WHERE username = (from transaction)
+   └─→ Return: { status: 'completed', balance: 1500 }
+
+STEP 3: Frontend UI Update
+   if (response.status === 'completed' && response.balance) {
+       balance = response.balance
+       localStorage.setItem('swifttradesRealBalance', '1500')
+       updateHUD()  ← Dashboard now shows 1500 ✅
+   }
+
+STEP 4: Verification Sync (8-second cycle)
+   syncUserBalance()
+   ├─→ GET /api/auth?action=me&username=trader1
+   ├─→ Get from DB: users.real_balance = 1500
+   └─→ Confirm balance matches ✅
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ SYMPTOM CHECKLIST: What Users Report
+═══════════════════════════════════════════════════════════════════════════════
+
+Symptom                              Likely Cause
+─────────────────────────────────────────────────────────────────────────────
+"Deposit button doesn't work"       → Issue #1: Supabase not configured (503)
+
+"M-Pesa prompt appears but then     → Issue #2: Status endpoint missing (404)
+  'waiting' message never completes"  Polling times out after 90 seconds
+
+"Deposit shows as completed in      → Issue #3: Webhook not updating balance
+  M-Pesa but balance doesn't change"  Transaction stuck in 'pending'
+
+"Balance sometimes reflects,        → Issue #2: Fallback calculation estimates
+  sometimes doesn't"                  balance incorrectly
+
+"Sometimes deposit takes 2-5 min    → Fallback polling + timing issue
+  to show up"                         Waiting for next sync cycle
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ QUICK DIAGNOSIS SCRIPT
+═══════════════════════════════════════════════════════════════════════════════
+
+Run these commands to identify which issue you have:
+
+1. Check if Supabase is configured:
+   curl -X GET "https://YOUR_URL/rest/v1/users?limit=1" \
+     -H "apikey: YOUR_KEY" \
+     -H "Authorization: Bearer YOUR_KEY"
+   
+   Expected: [ ] or list of users (not 401/403)
+   If error: → Issue #1
+
+2. Check if /api/deposits exists:
+   curl http://localhost:8080/api/deposits?action=check&reference=test
+   
+   Expected: 200 { "success": true, ... }
+   If 404 or error: → Issue #2
+
+3. Check webhook delivery:
+   Look in server logs for lines like:
+   "Webhook payload: { accountReference: '...', status: 'completed' }"
+   
+   Not seeing it? → MakamescoPay webhook not configured
+   Field names wrong? → Issue #3
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ PRIORITY FIXES (Do in this order)
+═══════════════════════════════════════════════════════════════════════════════
+
+1️⃣  FIX SUPABASE CONFIG (15 minutes)
+   Edit .env with real credentials
+   ✅ Enables database operations
+   ✅ Allows transactions to be saved
+   ✅ Makes balance updates possible
+
+2️⃣  REGISTER /api/deposits (5 minutes)
+   Add route in server.js
+   ✅ Enables status checks
+   ✅ Allows polling to work
+   ✅ Frontend gets balance updates
+
+3️⃣  VERIFY WEBHOOK (10 minutes)
+   Check MakamescoPay dashboard
+   ✅ Webhook URL set correctly
+   ✅ Payments trigger callback
+   ✅ Field names match expectations
+   ✅ Transactions marked as completed
+
+
+═══════════════════════════════════════════════════════════════════════════════
+END OF ANALYSIS
+═══════════════════════════════════════════════════════════════════════════════
+
+For detailed information, see: DEPOSIT_INVESTIGATION_REPORT.md
+For quick fixes, see: DEPOSIT_QUICK_FIX_GUIDE.md
