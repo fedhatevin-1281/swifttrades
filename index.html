@@ -3169,6 +3169,10 @@
           value="254700000000">
       </div>
 
+      <div id="usdPreview" style="display: none; margin: 10px 0; padding: 10px; background: rgba(0,200,83,0.1); border: 1px solid rgba(0,200,83,0.3); border-radius: 4px; font-size: 12px; color: var(--text-secondary);" bis_skin_checked="1">
+        KES Equivalent: <strong id="usdKesAmount">0.00</strong> KSH
+      </div>
+
       <div style="font-size:11px;color:var(--text-muted);margin:8px 0 12px;line-height:1.4" bis_skin_checked="1">
         ⚡ Fast automated STK prompt will appear on your phone screen immediately.
       </div>
@@ -4917,15 +4921,18 @@
 
     function _showUsdPreview(usdAmt) {
       const kes = usdAmt * usdRate;
-      document.getElementById('usdKesAmount').textContent = kes.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById('usdPreview').style.display = 'flex';
+      const kesEl = document.getElementById('usdKesAmount');
+      const previewEl = document.getElementById('usdPreview');
+      if (kesEl) kesEl.textContent = kes.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (previewEl) previewEl.style.display = 'flex';
     }
 
     function _resetChips() {
       document.querySelectorAll('.d-chip').forEach(c => c.classList.remove('selected'));
       document.querySelectorAll('.dep-custom-wrap').forEach(w => w.style.display = 'none');
       ['depAmtKes', 'depAmtUsd'].forEach(id => { const i = document.getElementById(id); if (i) i.value = ''; });
-      document.getElementById('usdPreview').style.display = 'none';
+      const previewEl = document.getElementById('usdPreview');
+      if (previewEl) previewEl.style.display = 'none';
       const status = document.getElementById('depositStatus');
       if (status) status.innerHTML = '';
     }
