@@ -896,7 +896,15 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
-      overflow-y: auto
+      overflow-y: auto;
+      margin-bottom: 0
+    }
+
+    @media(max-width:640px) {
+      .trade-center {
+        margin-bottom: 0;
+        padding-bottom: 12px
+      }
     }
 
     .instrument-bar {
@@ -908,6 +916,29 @@
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
       transition: background .35s, border-color .35s
+    }
+
+    @media(max-width:640px) {
+      .instrument-bar {
+        gap: 10px;
+        padding: 10px 12px;
+        flex-wrap: wrap
+      }
+
+      .instrument-name {
+        order: 1
+      }
+
+      .rate-display {
+        order: 2;
+        margin-left: auto
+      }
+
+      .instrument-timers {
+        order: 3;
+        width: 100%;
+        margin-top: 8px
+      }
     }
 
     .instrument-name {
@@ -1763,36 +1794,26 @@
 
     /* ═══ LICENSING STRIP ═══ */
     .licence-strip {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--bg-secondary);
-      border-top: 1px solid var(--border);
-      padding: 5px 12px calc(5px + env(safe-area-inset-bottom));
-      text-align: center;
-      font-size: 10px;
-      color: var(--text-muted);
-      z-index: 50;
-      letter-spacing: .2px;
-    }
-
-    .licence-strip .licence-no {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--text-secondary)
+      display: none
     }
 
     @media(max-width:640px) {
       .licence-strip {
+        display: block;
         position: static;
-        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        background: var(--bg-primary);
+        border-top: 1px solid var(--border);
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+        text-align: center;
         font-size: 9px;
-        letter-spacing: 0;
-        border-top: none;
-        border-bottom: 0
+        color: var(--text-muted);
+        letter-spacing: .2px;
+        margin-top: 56px
       }
 
       .licence-strip .licence-no {
+        font-family: 'JetBrains Mono', monospace;
+        color: var(--text-secondary);
         font-size: 9px
       }
     }
@@ -2292,9 +2313,15 @@
     /* Mobile Responsive */
     .mobile-nav {
       display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
       background: var(--bg-secondary);
       border-top: 1px solid var(--border);
-      padding: 6px 0 calc(6px + env(safe-area-inset-bottom))
+      padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+      z-index: 100;
+      width: 100%
     }
 
     .mobile-nav-items {
@@ -2328,7 +2355,7 @@
     .mobile-chat-toggle {
       display: none;
       position: fixed;
-      bottom: 70px;
+      bottom: 68px;
       right: 16px;
       width: 48px;
       height: 48px;
@@ -2373,14 +2400,15 @@
 
     @media(max-width:640px) {
       .main-layout {
-        height: calc(100vh - 48px - 56px - 28px);
+        height: calc(100vh - 48px - 56px);
         min-height: 460px;
-        overflow-y: auto
+        overflow-y: auto;
+        padding-bottom: 0
       }
 
       @supports (height:100svh) {
         .main-layout {
-          height: calc(100svh - 48px - 56px - 28px)
+          height: calc(100svh - 48px - 56px)
         }
       }
 
@@ -2629,11 +2657,17 @@
       }
 
       .mobile-nav {
-        display: block
+        display: block;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        width: 100%
       }
 
       .mobile-chat-toggle {
-        bottom: calc(200px + env(safe-area-inset-bottom));
+        bottom: calc(56px + 12px + env(safe-area-inset-bottom));
         right: 12px;
         width: 44px;
         height: 44px;
@@ -2784,11 +2818,11 @@
     </a>
     <div class="header-center" bis_skin_checked="1">
       <div class="header-stat" bis_skin_checked="1"><span class="header-stat-label">24h Volume</span><span
-          class="header-stat-val" id="stat24Volume" style="color:var(--green)">KES 4.8M</span></div>
+          class="header-stat-val" id="stat24Volume" style="color:var(--green)">$4.8M</span></div>
       <div class="header-stat" bis_skin_checked="1"><span class="header-stat-label">Traders Online</span><span
           class="header-stat-val" id="onlineTraders">1,284</span></div>
       <div class="header-stat" bis_skin_checked="1"><span class="header-stat-label">Total Payouts</span><span
-          class="header-stat-val" id="statTotalPayouts" style="color:var(--gold)">KES 32.4M</span></div>
+          class="header-stat-val" id="statTotalPayouts" style="color:var(--gold)">$32.4M</span></div>
     </div>
     <div class="header-right" bis_skin_checked="1">
       <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light/dark mode"
@@ -2878,82 +2912,82 @@
           class="mobile-chat-close">✕</button>
       </div>
       <div class="chat-messages" id="chatMessages" bis_skin_checked="1">
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Trader101 on withdrawal of 195.00 KES
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Trader101 on withdrawal of $195.00
           🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @AlphaWave on withdrawal of 250.00 KES
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @AlphaWave on withdrawal of $250.00
           🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @PeakRider on withdrawal of 345.00 KES
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @PeakRider on withdrawal of $345.00
           🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @DeltaFX on withdrawal of 200.00 KES 🎉🎉
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @DeltaFX on withdrawal of $200.00 🎉🎉
         </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @SwiftTrade on withdrawal of 345.00 KES
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @SwiftTrade on withdrawal of $345.00
           🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Nova77 on withdrawal of 100.00 KES 🎉🎉
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Nova77 on withdrawal of $100.00 🎉🎉
         </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of 345.00 KES 🎉🎉
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of $345.00 🎉🎉
         </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vortex09 on withdrawal of 395.00 KES
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vortex09 on withdrawal of $395.00
           🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Zenith40 on withdrawal of 124.00 KES
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Zenith40 on withdrawal of $124.00
           🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Pulse88 on withdrawal of 2000.00 KES
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Pulse88 on withdrawal of $2000.00
           🎉🎉</div>
-        <div class="chat-msg bonus" bis_skin_checked="1">Orbit25: Swift Trades bonus of 10.00 KES received! 🎁</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Nexus18 on withdrawal of 1500.00 KES
+        <div class="chat-msg bonus" bis_skin_checked="1">Orbit25: Swift Trades bonus of $10.00 received! 🎁</div>
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Nexus18 on withdrawal of $1500.00
           🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Solace28 on withdrawal of 100.00 KES
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Solace28 on withdrawal of $100.00
           🎉🎉</div>
         <div class="chat-msg user" bis_skin_checked="1"><span class="name">Echo42:</span> Trade smart with the wave 📈
         </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Flemzy11 on earning KES 1,800.00 on
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Flemzy11 on earning $1,800.00 on
           Swift Trades 🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Matrix33 on withdrawal of 300.00 KES
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Matrix33 on withdrawal of $300.00
           🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Flemzy11 on earning KES 1,800.00 on
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Flemzy11 on earning $1,800.00 on
           Swift Trades 🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of 195.00 KES 🎉🎉
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of $195.00 🎉🎉
         </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of 1200.00 KES 🎉🎉
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of $1200.00 🎉🎉
         </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Trader101 on withdrawal of 1200.00 KES
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Trader101 on withdrawal of $1200.00
           🎉🎉</div>
         <div class="chat-msg user" bis_skin_checked="1"><span class="name">Horizon56:</span> Swift Trades is flying 🚀
         </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Cipher30 on withdrawal of 500.00 KES
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Cipher30 on withdrawal of $500.00
           🎉🎉</div>
-        <div class="chat-msg bonus" bis_skin_checked="1">Kinetix: Bonus of 10.00 KES has been credited 🎁</div>
+        <div class="chat-msg bonus" bis_skin_checked="1">Kinetix: Bonus of $10.00 has been credited 🎁</div>
         <div class="chat-msg user" bis_skin_checked="1"><span class="name">Flux81:</span> Fastest instant withdrawals!
         </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of 2000.00 KES 🎉🎉
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of $2000.00 🎉🎉
         </div>
-        <div class="chat-msg bonus" bis_skin_checked="1">Solace28: Bonus of 10.00 KES has been credited 🎁</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vanguard on withdrawal of 150.00 KES
+        <div class="chat-msg bonus" bis_skin_checked="1">Solace28: Bonus of $10.00 has been credited 🎁</div>
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vanguard on withdrawal of $150.00
           🎉🎉</div>
         <div class="chat-msg user" bis_skin_checked="1"><span class="name">Vertex72:</span> Fastest instant withdrawals!
         </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vortex09 on withdrawal of 700.00 KES
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vortex09 on withdrawal of $700.00
           🎉🎉</div>
-        <div class="chat-msg bonus" bis_skin_checked="1">Momentum44: Bonus of 10.00 KES has been credited 🎁</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Quantum19 on withdrawal of 500.00 KES
+        <div class="chat-msg bonus" bis_skin_checked="1">Momentum44: Bonus of $10.00 has been credited 🎁</div>
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Quantum19 on withdrawal of $500.00
           🎉🎉</div>
-        <div class="chat-msg bonus" bis_skin_checked="1">Nova77: Bonus of 10.00 KES has been credited 🎁</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Pulse88 on withdrawal of 345.00 KES 🎉🎉
+        <div class="chat-msg bonus" bis_skin_checked="1">Nova77: Bonus of $10.00 has been credited 🎁</div>
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Pulse88 on withdrawal of $345.00 🎉🎉
         </div>
         <div class="chat-msg user" bis_skin_checked="1"><span class="name">Orbit25:</span> Swift Trades is flying 🚀</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @PeakRider on withdrawal of 650.00 KES
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @PeakRider on withdrawal of $650.00
           🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vertex72 on withdrawal of 500.00 KES
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vertex72 on withdrawal of $500.00
           🎉🎉</div>
         <div class="chat-msg user" bis_skin_checked="1"><span class="name">Apex99:</span> Green spike incoming!</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @PeakRider on withdrawal of 159.00 KES
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @PeakRider on withdrawal of $159.00
           🎉🎉</div>
         <div class="chat-msg user" bis_skin_checked="1"><span class="name">Trader101:</span> Fastest instant
           withdrawals!</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Signal84 on withdrawal of 700.00 KES
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Signal84 on withdrawal of $700.00
           🎉🎉</div>
         <div class="chat-msg user" bis_skin_checked="1"><span class="name">Vector12:</span> Trade smart with the wave 📈
         </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Momentum44 on withdrawal of 300.00 KES
+        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Momentum44 on withdrawal of $300.00
           🎉🎉</div>
       </div>
       <div class="chat-input-area" bis_skin_checked="1">
@@ -3001,7 +3035,7 @@
         <div class="trade-amount-section" bis_skin_checked="1">
           <span class="trade-label">Stake Amount</span>
           <div class="amount-input-wrap" bis_skin_checked="1">
-            <span class="amount-currency" id="stakeCurrency">KES</span>
+            <span class="amount-currency" id="stakeCurrency">$</span>
             <input class="amount-input" type="number" id="stakeInput" value="100" min="600" step="10"
               oninput="this.dataset.modified='true'" max="50000">
           </div>
@@ -3034,7 +3068,7 @@
         </div>
         <div class="profit-bar" bis_skin_checked="1">
           <span class="profit-label">P&amp;L</span>
-          <span class="profit-val neutral" id="profitDisplay">KES 0.00</span>
+          <span class="profit-val neutral" id="profitDisplay">$ 0.00</span>
         </div>
       </div>
     </div>
@@ -3090,8 +3124,26 @@
       <div class="modal-title" id="depositTitle" style="margin-bottom:14px;font-size:16px;color:#fff;text-align:center"
         bis_skin_checked="1">⚡ Safaricom M-Pesa STK Push</div>
 
-      <!-- KES amounts -->
-      <div id="amtKes" bis_skin_checked="1" style="display: block;">
+      <!-- USD amounts (Primary) -->
+      <div id="amtUsd" bis_skin_checked="1" style="display: block;">
+        <div class="modal-input-label" style="margin-bottom:8px" bis_skin_checked="1">Select Deposit Amount (USD $)</div>
+        <div class="usd-quick-grid" bis_skin_checked="1">
+          <button class="d-chip usd-chip" onclick="selectChip(this,10)">$10</button>
+          <button class="d-chip usd-chip" onclick="selectChip(this,25)">$25</button>
+          <button class="d-chip usd-chip" onclick="selectChip(this,50)">$50</button>
+          <button class="d-chip usd-chip" onclick="selectChip(this,100)">$100</button>
+          <button class="d-chip usd-chip" onclick="selectChip(this,500)">$500</button>
+          <button class="d-chip usd-chip usd-chip-custom" id="usdChipCustom" onclick="selectCustomChip('usdCustomWrap','depAmtUsd')">Custom</button>
+        </div>
+        <div id="usdCustomWrap" class="dep-custom-wrap" style="display:none;margin-bottom:10px" bis_skin_checked="1">
+          <label class="modal-input-label">Enter USD Amount</label>
+          <input class="modal-input" type="number" id="depAmtUsd" placeholder="Min: $10" min="10" step="1"
+            oninput="onCustomInput(this)" style="margin-bottom:0">
+        </div>
+      </div>
+
+      <!-- Legacy KES section (hidden) -->
+      <div id="amtKes" bis_skin_checked="1" style="display: none;">
         <div class="modal-input-label" style="margin-bottom:8px" bis_skin_checked="1">Select Deposit Amount (KES)</div>
         <div class="usd-quick-grid" bis_skin_checked="1"><button class="d-chip kes-chip"
             onclick="selectChip(this,500)">500</button><button class="d-chip kes-chip"
@@ -3102,39 +3154,8 @@
             id="kesChipCustom" onclick="selectCustomChip('kesCustomWrap','depAmtKes')">Custom</button></div>
         <div id="kesCustomWrap" class="dep-custom-wrap" style="display:none;margin-bottom:10px" bis_skin_checked="1">
           <label class="modal-input-label">Enter KES Amount</label>
-          <input class="modal-input" type="number" id="depAmtKes" placeholder="Min: KES 300" min="300" step="50"
+          <input class="modal-input" type="number" id="depAmtKes" placeholder="Min: $10" min="10" step="1"
             oninput="onCustomInput(this)" style="margin-bottom:0">
-        </div>
-      </div>
-
-      <!-- USD amounts -->
-      <div id="amtUsd" style="display:none" bis_skin_checked="1">
-        <div class="modal-input-label" style="margin-bottom:8px" bis_skin_checked="1">Select Deposit Amount (USD $)
-        </div>
-        <div class="usd-quick-grid" bis_skin_checked="1">
-          <button class="d-chip usd-chip" onclick="selectChip(this,5)">$5</button>
-          <button class="d-chip usd-chip" onclick="selectChip(this,10)">$10</button>
-          <button class="d-chip usd-chip" onclick="selectChip(this,15)">$15</button>
-          <button class="d-chip usd-chip" onclick="selectChip(this,20)">$20</button>
-          <button class="d-chip usd-chip" onclick="selectChip(this,100)">$100</button>
-          <button class="d-chip usd-chip usd-chip-custom" id="usdChipCustom"
-            onclick="selectCustomChip('usdCustomWrap','depAmtUsd')">Custom</button>
-        </div>
-        <div id="usdCustomWrap" class="dep-custom-wrap" style="display:none;margin-bottom:10px" bis_skin_checked="1">
-          <label class="modal-input-label">Enter USD Amount</label>
-          <input class="modal-input" type="number" id="depAmtUsd" placeholder="Min: $500" min="500" step="1"
-            oninput="onCustomInput(this)" style="margin-bottom:0">
-        </div>
-        <div class="usd-preview" id="usdPreview" style="display:none;margin-bottom:10px" bis_skin_checked="1">
-          <div bis_skin_checked="1">
-            <div style="font-size:10px;color:var(--text-muted);margin-bottom:2px" bis_skin_checked="1">YOU PAY via
-              M-Pesa</div>
-            <div class="kes-equiv" bis_skin_checked="1">KES <span id="usdKesAmount">0.00</span></div>
-          </div>
-          <div class="rate-note" bis_skin_checked="1">
-            1 USD = <strong id="usdRateDisplay" style="color:var(--text-primary)">129.00</strong> KES<br>
-            <span id="usdRateNote" style="color:var(--text-muted)">Live exchange rate</span>
-          </div>
         </div>
       </div>
 
@@ -3162,17 +3183,17 @@
       </div>
       <div style="text-align:center;font-size:12px;color:var(--text-muted);margin-bottom:12px" bis_skin_checked="1">
         Available: <span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-weight:700"
-          id="withdrawBalance">KES 0.00</span>
+          id="withdrawBalance">$ 0.00</span>
       </div>
-      <label class="modal-input-label" id="withdrawAmtLabel">Amount (KES)</label>
+      <label class="modal-input-label" id="withdrawAmtLabel">Amount (USD)</label>
       <input class="modal-input" type="number" id="withdrawAmount" placeholder="e.g. 500" min="1">
       <label class="modal-input-label">Registered Phone / Account</label>
       <div class="modal-input" id="withdrawPhoneDisplay"
         style="background:rgba(255,255,255,.05);color:var(--text-secondary);cursor:not-allowed;font-family:'JetBrains Mono',monospace;letter-spacing:1px;user-select:none"
         bis_skin_checked="1">254725907099</div>
       <div id="withdrawHint" style="font-size:11px;color:var(--text-muted);margin:6px 2px 10px;line-height:1.5"
-        bis_skin_checked="1"><span style="color:var(--gold)">ℹ</span> Minimum withdrawal is KES 3,000.00. Dispatched
-        instantly to your M-Pesa number.</div>
+        bis_skin_checked="1"><span style="color:var(--gold)">ℹ</span> Minimum withdrawal is $5.00. Dispatched
+        instantly to your payment method.</div>
       <button class="modal-btn modal-btn-green" id="withdrawBtn" onclick="submitWithdrawal()">Submit Request</button>
       <button class="modal-btn modal-btn-ghost" onclick="closeWithdraw()">Cancel</button>
       <div class="modal-status" id="withdrawStatus" bis_skin_checked="1"></div>
@@ -3184,10 +3205,10 @@
     <div class="modal-box" bis_skin_checked="1">
       <div class="result-icon win" id="resultIcon" bis_skin_checked="1">✓</div>
       <div class="result-title win" id="resultTitle" bis_skin_checked="1">Autosell Hit!</div>
-      <div class="result-amount" id="resultAmount" bis_skin_checked="1" style="color: rgb(0, 200, 83);">+ KES 1,800.00
+      <div class="result-amount" id="resultAmount" bis_skin_checked="1" style="color: rgb(0, 200, 83);">+ $ 1,800.00
       </div>
       <div class="result-details" id="resultDetails" bis_skin_checked="1">Type: <span>BUY</span><br>Multiplier: <span
-          style="color:#ffc107">×3.00</span><br>Stake: <span>KES 600.00</span><br>Total Payout: <span>KES
+          style="color:#ffc107">×3.00</span><br>Stake: <span>$ 600.00</span><br>Total Payout: <span>$
           1,800.00</span></div>
       <button class="modal-btn modal-btn-ghost" onclick="closeResult()">Continue Trading</button>
     </div>
@@ -3275,7 +3296,7 @@
     const CFG = {
       TICK: 120, MAX_PTS: 80, TRADE_DUR: 3, PAYOUT: 0.148, Y_MAX: 3.0,
       SPIKE_FREQ: 0.12, CRASH_FREQ: 0.02, BASE_LEVEL: 0.5, SPIKE_MAX: 2.8, CRASH_DEPTH: -2.8,
-      MIN_STAKE: 10, MAX_STAKE: 50000, MIN_DEPOSIT: 300, MIN_WITHDRAW: 100,
+      MIN_STAKE: 1, MAX_STAKE: 5000, MIN_DEPOSIT: 10, MIN_WITHDRAW: 5,
       MAX_MULT: 5.0,
       PRESTART_WAIT: 1,
       AUTOSELL_MULT: 2.5,
@@ -3846,7 +3867,7 @@
       const balEl = document.getElementById('headerBalance');
       if (balEl) balEl.textContent = displayBal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const withBalEl = document.getElementById('withdrawBalance');
-      if (withBalEl) withBalEl.textContent = 'KES ' + balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (withBalEl) withBalEl.textContent = formatCurrency(balance);
 
       const demoBtn = document.getElementById('demoToggleBtn');
       if (demoBtn) {
@@ -4057,19 +4078,19 @@
         depositCurrency = curr.toLowerCase();
       }
 
-      // Keep platform Trading UI, Stakes and Balances strictly in KES
+      // Keep platform Trading UI, Stakes and Balances in USD
       const headerBalIcon = document.getElementById('headerBalIcon');
-      if (headerBalIcon) headerBalIcon.textContent = 'K';
+      if (headerBalIcon) headerBalIcon.textContent = '$';
 
       const statVol = document.getElementById('stat24Volume');
-      if (statVol) statVol.textContent = 'KES 4.8M';
+      if (statVol) statVol.textContent = '$ 4.8M';
 
       const statPay = document.getElementById('statTotalPayouts');
-      if (statPay) statPay.textContent = 'KES 32.4M';
+      if (statPay) statPay.textContent = '$ 32.4M';
 
-      // Update Stake Controls in KES
+      // Update Stake Controls in USD
       const stakeCur = document.getElementById('stakeCurrency');
-      if (stakeCur) stakeCur.textContent = 'KES';
+      if (stakeCur) stakeCur.textContent = '$';
 
       const stakeInput = document.getElementById('stakeInput');
       const minS = CFG.MIN_STAKE || 10;
@@ -4105,7 +4126,7 @@
       const wBal = document.getElementById('withdrawBalance');
       if (wBal) wBal.textContent = formatCurrency(balance);
       const wLabel = document.getElementById('withdrawAmtLabel');
-      if (wLabel) wLabel.textContent = 'Amount (KES)';
+      if (wLabel) wLabel.textContent = 'Amount (USD)';
       const wHint = document.getElementById('withdrawHint');
       if (wHint) {
         const minW = CFG.MIN_WITHDRAW || 100;
@@ -4180,15 +4201,15 @@
         const maxPts = parseInt(s.max_pts ?? s.graph?.max_pts ?? localCfg.max_pts ?? 80);
         const baseLevel = parseFloat(s.base_level ?? s.graph?.base_level ?? localCfg.base_level ?? 0.5);
 
-        const minDep = parseFloat(s.minDep ?? s.trade?.min_deposit ?? localCfg.minDep ?? 300);
-        const minStake = parseFloat(s.minStake ?? s.trade?.min_stake ?? localCfg.minStake ?? 10);
+        const minDep = parseFloat(s.minDep ?? s.trade?.min_deposit ?? localCfg.minDep ?? 10);
+        const minStake = parseFloat(s.minStake ?? s.trade?.min_stake ?? localCfg.minStake ?? 1);
         const maxStake = parseFloat(s.maxStake ?? s.trade?.max_stake ?? localCfg.maxStake ?? 50000);
         const maxMult = parseFloat(s.maxMult ?? s.trade?.max_multiplier ?? localCfg.maxMult ?? 5.0);
         const autosell = parseFloat(s.autosell ?? s.trade?.autosell_multiplier ?? localCfg.autosell ?? 2.5);
         const duration = parseInt(s.duration ?? s.trade?.duration ?? localCfg.duration ?? 3);
         const prestart = parseInt(s.prestart ?? s.trade?.prestart_wait ?? localCfg.prestart ?? 1);
 
-        const minWithdraw = parseFloat(s.minWithdraw ?? s.withdraw?.min_withdrawal ?? localCfg.minWithdraw ?? 100);
+        const minWithdraw = parseFloat(s.minWithdraw ?? s.withdraw?.min_withdrawal ?? localCfg.minWithdraw ?? 5);
         const maxWithdraw = parseFloat(s.maxWithdraw ?? s.withdraw?.max_withdrawal ?? localCfg.maxWithdraw ?? 100000);
 
         const usdRateVal = parseFloat(s.usdRate ?? s.payments?.usd_rate ?? localCfg.usdRate ?? 129.00);
@@ -4744,13 +4765,12 @@
 
       document.getElementById('depositModal').classList.add('show');
       document.getElementById('depositStatus').textContent = '';
-      const isUsd = depositCurrency === 'usd';
-      const minDep = CFG.MIN_DEPOSIT || (isUsd ? 10 : 300);
+      const minDep = CFG.MIN_DEPOSIT || 10;
       const kesInput = document.getElementById('depAmtKes');
       const usdInput = document.getElementById('depAmtUsd');
       if (kesInput) {
         kesInput.min = minDep.toString();
-        kesInput.placeholder = `Min: KES ${minDep}`;
+        kesInput.placeholder = `Min: $${minDep}`;
       }
       if (usdInput) {
         usdInput.min = minDep.toString();
@@ -4764,29 +4784,17 @@
     }
 
     function _applyDeposit() {
-      const isUsd = depositCurrency === 'usd';
-      const minDep = CFG.MIN_DEPOSIT || (isUsd ? 10 : 300);
-      document.getElementById('amtKes').style.display = isUsd ? 'none' : 'block';
-      document.getElementById('amtUsd').style.display = isUsd ? 'block' : 'none';
+      const minDep = CFG.MIN_DEPOSIT || 10;
+      document.getElementById('amtKes').style.display = 'none';
+      document.getElementById('amtUsd').style.display = 'block';
 
-      if (isUsd) {
-        const base = minDep;
-        const amounts = [base, Math.round(base * 1.5), base * 2, base * 5, base * 10]
-          .filter((v, i, a) => a.indexOf(v) === i && v >= base);
-        const grid = document.querySelector('#amtUsd .usd-quick-grid');
-        if (grid) {
-          grid.innerHTML = amounts.map(a => `<button class="d-chip usd-chip" onclick="selectChip(this,${a})">$${a}</button>`).join('')
-            + `<button class="d-chip usd-chip usd-chip-custom" id="usdChipCustom" onclick="selectCustomChip('usdCustomWrap','depAmtUsd')">Custom</button>`;
-        }
-      } else {
-        const base = minDep;
-        const amounts = [base, base * 2, base * 5, base * 10, base * 20]
-          .filter((v, i, a) => a.indexOf(v) === i && v >= base);
-        const grid = document.querySelector('#amtKes .usd-quick-grid');
-        if (grid) {
-          grid.innerHTML = amounts.map(a => `<button class="d-chip kes-chip" onclick="selectChip(this,${a})">${a.toLocaleString()}</button>`).join('')
-            + `<button class="d-chip kes-chip kes-chip-custom" id="kesChipCustom" onclick="selectCustomChip('kesCustomWrap','depAmtKes')">Custom</button>`;
-        }
+      const base = minDep;
+      const amounts = [base, Math.round(base * 1.5), base * 2, base * 5, base * 10]
+        .filter((v, i, a) => a.indexOf(v) === i && v >= base);
+      const grid = document.querySelector('#amtUsd .usd-quick-grid');
+      if (grid) {
+        grid.innerHTML = amounts.map(a => `<button class="d-chip usd-chip" onclick="selectChip(this,${a})">$${a}</button>`).join('')
+          + `<button class="d-chip usd-chip usd-chip-custom" id="usdChipCustom" onclick="selectCustomChip('usdCustomWrap','depAmtUsd')">Custom</button>`;
       }
       _disableDepBtn('Select an amount');
     }
@@ -4816,26 +4824,22 @@
     }
 
     function _updateBtn() {
-      const isUsd = depositCurrency === 'usd';
-      const minDep = CFG.MIN_DEPOSIT || (isUsd ? 10 : 300);
+      const minDep = CFG.MIN_DEPOSIT || 10;
       if (selectedAmount <= 0) { _disableDepBtn('Select an amount'); return; }
 
       if (selectedAmount < minDep) {
-        const minLabel = isUsd ? `$${minDep} USD` : `KES ${minDep}`;
+        const minLabel = `$${minDep} USD`;
         _disableDepBtn(`Minimum deposit is ${minLabel}`);
         const status = document.getElementById('depositStatus');
         if (status) status.innerHTML = `<span style="color:var(--red)">Minimum deposit is ${minLabel}</span>`;
-        if (isUsd) _showUsdPreview(selectedAmount);
+        _showUsdPreview(selectedAmount);
         return;
       }
       const status = document.getElementById('depositStatus');
       if (status) status.innerHTML = '';
 
-      const kesAmt = isUsd ? selectedAmount * usdRate : selectedAmount;
-      if (isUsd) _showUsdPreview(selectedAmount);
-      const label = isUsd
-        ? `$${selectedAmount} USD (≈ KES ${Math.round(kesAmt).toLocaleString()})`
-        : `KES ${Math.round(selectedAmount).toLocaleString()}`;
+      const label = `USD $${selectedAmount.toFixed(2)}`;
+      _showUsdPreview(selectedAmount);
       _enableDepBtn(`Pay via M-Pesa STK — ${label} →`);
     }
 
@@ -4879,15 +4883,14 @@
         return;
       }
 
-      const isUsd = depositCurrency === 'usd';
-      const minDep = CFG.MIN_DEPOSIT || (isUsd ? 10 : 300);
+      const minDep = CFG.MIN_DEPOSIT || 10;
       if (selectedAmount < minDep) {
-        const minLabel = isUsd ? `$${minDep} USD` : `KES ${minDep}`;
+        const minLabel = `$${minDep} USD`;
         status.innerHTML = `<span style="color:var(--red)">Minimum deposit is ${minLabel}</span>`;
         return;
       }
 
-      const kesAmount = isUsd ? Math.round(selectedAmount * usdRate) : Math.round(selectedAmount);
+      const kesAmount = Math.round(selectedAmount);
       btn.disabled = true; btn.textContent = 'Sending M-Pesa STK...';
       status.innerHTML = '<span style="color:var(--gold)">⚡ Sending M-Pesa prompt to ' + phone + '...</span>';
 
@@ -4972,7 +4975,7 @@
                 }
                 updateHUD();
 
-                status.innerHTML = `<span style="color:var(--green)">✓ Payment of KES ${kesAmount.toLocaleString()} Confirmed! Balance updated.</span>`;
+                status.innerHTML = `<span style="color:var(--green)">✓ Payment of $${kesAmount.toFixed(2)} USD Confirmed! Balance updated.</span>`;
                 btn.textContent = 'Payment Received! ✓';
                 launchCelebration();
                 saveTransaction({
@@ -5237,29 +5240,29 @@
 
     NAMES.slice(0, 10).forEach((n, i) => {
       const a = AMTS[Math.floor(Math.random() * AMTS.length)];
-      const displayAmt = a + '.00 KES';
+      const displayAmt = '$' + a.toFixed(2);
       setTimeout(() => addMsg(`System: CONGRATULATIONS @${n} on withdrawal of ${displayAmt} 🎉🎉`, 'win'), i * 120);
     });
     setTimeout(() => {
-      const bAmt = '10.00 KES';
+      const bAmt = '$10.00';
       addMsg(`Orbit25: Swift Trades bonus of ${bAmt} received! 🎁`, 'bonus');
     }, 1200);
 
     setInterval(() => {
       const n = NAMES[Math.floor(Math.random() * NAMES.length)], a = AMTS[Math.floor(Math.random() * AMTS.length)];
-      const displayAmt = a + '.00 KES';
+      const displayAmt = '$' + a.toFixed(2);
       addMsg(`System: CONGRATULATIONS @${n} on withdrawal of ${displayAmt} 🎉🎉`, 'win');
     }, 3200 + Math.random() * 2500);
 
     setInterval(() => {
       if (Math.random() > .6) {
         const n = NAMES[Math.floor(Math.random() * NAMES.length)];
-        const bAmt = '10.00 KES';
+        const bAmt = '$10.00';
         addMsg(`${n}: Bonus of ${bAmt} has been credited 🎁`, 'bonus');
       }
     }, 8000);
 
-    const uMsgs = ['Just cashed out 1,500 KES 🔥', 'Green spike incoming!', 'SELL SELL SELL', 'BUY now guys!', 'Swift Trades is flying 🚀', 'Trade smart with the wave 📈', 'Fastest instant withdrawals!'];
+    const uMsgs = ['Just cashed out $1,500 USD 🔥', 'Green spike incoming!', 'SELL SELL SELL', 'BUY now guys!', 'Swift Trades is flying 🚀', 'Trade smart with the wave 📈', 'Fastest instant withdrawals!'];
     setInterval(() => {
       if (Math.random() > .5) {
         const n = NAMES[Math.floor(Math.random() * NAMES.length)], m = uMsgs[Math.floor(Math.random() * uMsgs.length)];
