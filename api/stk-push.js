@@ -13,9 +13,9 @@ module.exports = async function handler(req, res) {
   console.log('Phone:', cleanPhone);
   console.log('Amount:', kesAmount);
 
-  if (!username || !/^254[71]\d{8}$/.test(cleanPhone) || kesAmount < 10) {
+  if (!username || !/^254[71]\d{8}$/.test(cleanPhone) || kesAmount < 300) {
     console.error('Validation failed:', { username, cleanPhone, kesAmount });
-    return res.status(400).json({ success: false, error: 'Valid username, 2547XXXXXXXX phone, and minimum deposit of $10 USD are required' });
+    return res.status(400).json({ success: false, error: 'Valid username, 2547XXXXXXXX phone, and minimum deposit of KES 300 are required' });
   }
 
   const reference = 'MK-' + Date.now() + '-' + Math.floor(1000 + Math.random() * 9000);

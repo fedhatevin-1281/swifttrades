@@ -3137,7 +3137,7 @@
         </div>
         <div id="usdCustomWrap" class="dep-custom-wrap" style="display:none;margin-bottom:10px" bis_skin_checked="1">
           <label class="modal-input-label">Enter USD Amount</label>
-          <input class="modal-input" type="number" id="depAmtUsd" placeholder="Min: $10" min="10" step="1"
+          <input class="modal-input" type="number" id="depAmtUsd" placeholder="Min: $2.33 (300 KSH)" min="2.33" step="0.01"
             oninput="onCustomInput(this)" style="margin-bottom:0">
         </div>
       </div>
@@ -3154,7 +3154,7 @@
             id="kesChipCustom" onclick="selectCustomChip('kesCustomWrap','depAmtKes')">Custom</button></div>
         <div id="kesCustomWrap" class="dep-custom-wrap" style="display:none;margin-bottom:10px" bis_skin_checked="1">
           <label class="modal-input-label">Enter KES Amount</label>
-          <input class="modal-input" type="number" id="depAmtKes" placeholder="Min: $10" min="10" step="1"
+          <input class="modal-input" type="number" id="depAmtKes" placeholder="Min: 300 KSH" min="300" step="50"
             oninput="onCustomInput(this)" style="margin-bottom:0">
         </div>
       </div>
@@ -3236,6 +3236,7 @@
     let depositCurrency = 'kes';
     let checkoutMethod = 'both';
     let usdRate = 129.00;
+    let KSH_MIN_DEPOSIT = 300;
     let selectedAmount = 0;
     let currentCheckoutTab = 'mpesa';
     let _ppRef = null;
@@ -3296,7 +3297,7 @@
     const CFG = {
       TICK: 120, MAX_PTS: 80, TRADE_DUR: 3, PAYOUT: 0.148, Y_MAX: 3.0,
       SPIKE_FREQ: 0.12, CRASH_FREQ: 0.02, BASE_LEVEL: 0.5, SPIKE_MAX: 2.8, CRASH_DEPTH: -2.8,
-      MIN_STAKE: 1, MAX_STAKE: 5000, MIN_DEPOSIT: 10, MIN_WITHDRAW: 5,
+      MIN_STAKE: 1, MAX_STAKE: 5000, MIN_DEPOSIT: 2.33, MIN_WITHDRAW: 5,
       MAX_MULT: 5.0,
       PRESTART_WAIT: 1,
       AUTOSELL_MULT: 2.5,
@@ -4765,16 +4766,15 @@
 
       document.getElementById('depositModal').classList.add('show');
       document.getElementById('depositStatus').textContent = '';
-      const minDep = CFG.MIN_DEPOSIT || 10;
       const kesInput = document.getElementById('depAmtKes');
       const usdInput = document.getElementById('depAmtUsd');
       if (kesInput) {
-        kesInput.min = minDep.toString();
-        kesInput.placeholder = `Min: $${minDep}`;
+        kesInput.min = KSH_MIN_DEPOSIT.toString();
+        kesInput.placeholder = `Min: ${KSH_MIN_DEPOSIT} KSH`;
       }
       if (usdInput) {
-        usdInput.min = minDep.toString();
-        usdInput.placeholder = `Min: $${minDep}`;
+        usdInput.min = (KSH_MIN_DEPOSIT / usdRate).toFixed(2).toString();
+        usdInput.placeholder = `Min: $${(KSH_MIN_DEPOSIT / usdRate).toFixed(2)} (${KSH_MIN_DEPOSIT} KSH)`;
       }
       selectedAmount = 0; _resetChips(); _applyDeposit();
     }
@@ -4784,11 +4784,11 @@
     }
 
     function _applyDeposit() {
-      const minDep = CFG.MIN_DEPOSIT || 10;
+      const minDepUsd = KSH_MIN_DEPOSIT / usdRate;
       document.getElementById('amtKes').style.display = 'none';
       document.getElementById('amtUsd').style.display = 'block';
 
-      const base = minDep;
+      const base = Math.ceil(minDepUsd);
       const amounts = [base, Math.round(base * 1.5), base * 2, base * 5, base * 10]
         .filter((v, i, a) => a.indexOf(v) === i && v >= base);
       const grid = document.querySelector('#amtUsd .usd-quick-grid');
@@ -4824,11 +4824,11 @@
     }
 
     function _updateBtn() {
-      const minDep = CFG.MIN_DEPOSIT || 10;
+      const minDepUsd = KSH_MIN_DEPOSIT / usdRate;
       if (selectedAmount <= 0) { _disableDepBtn('Select an amount'); return; }
 
-      if (selectedAmount < minDep) {
-        const minLabel = `$${minDep} USD`;
+      if (selectedAmount < minDepUsd) {
+        const minLabel = `KES ${KSH_MIN_DEPOSIT} ($${minDepUsd.toFixed(2)} USD)`;
         _disableDepBtn(`Minimum deposit is ${minLabel}`);
         const status = document.getElementById('depositStatus');
         if (status) status.innerHTML = `<span style="color:var(--red)">Minimum deposit is ${minLabel}</span>`;
@@ -4838,7 +4838,8 @@
       const status = document.getElementById('depositStatus');
       if (status) status.innerHTML = '';
 
-      const label = `USD $${selectedAmount.toFixed(2)}`;
+      const kesEquiv = (selectedAmount * usdRate).toFixed(0);
+      const label = `USD $${selectedAmount.toFixed(2)} (≈ KES ${kesEquiv})`;
       _showUsdPreview(selectedAmount);
       _enableDepBtn(`Pay via M-Pesa STK — ${label} →`);
     }
