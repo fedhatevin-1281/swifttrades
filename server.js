@@ -32,6 +32,7 @@ const apiRoutes = {
   '/api/stk-push.js': require('./api/stk-push'),
   '/api/makamesco-webhook': require('./api/makamesco-webhook'),
   '/api/deposits': require('./api/deposits'),
+  '/api/transactions': require('./api/transactions'),
   '/api/withdraw': require('./api/withdraw'),
   '/api/trade': require('./api/trade'),
   '/api/admin': require('./api/admin'),

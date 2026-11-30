@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Transaction History — Swift Trades</title>
+<link rel="canonical" href="https://swifttrades.broker/transactions.html">
+<meta property="og:site_name" content="Swift Trades">
+<meta property="og:title" content="Transaction History — Swift Trades">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-primary:#0a0e17;--bg-secondary:#0f1520;--bg-card:#131b2a;--border:#1e2d44;--border-light:#253550;
+  --text-primary:#e8edf5;--text-secondary:#7b8ca8;--text-muted:#4a5d7a;
+  --green:#00c853;--green-dark:#00a844;--green-bg:rgba(0,200,83,.08);
+  --red:#ff1744;--red-bg:rgba(255,23,68,.08);
+  --gold:#ffc107;--gold-bg:rgba(255,193,7,.1);
+  --blue:#2979ff;
+}
+body.light-mode{
+  --bg-primary:#f0f2f5;--bg-secondary:#ffffff;--bg-card:#f8f9fb;--border:#d8dce6;--border-light:#c4cbd8;
+  --text-primary:#1a1d26;--text-secondary:#4a5568;--text-muted:#8896ab;
+  --green:#00b84a;--green-dark:#009a3e;--green-bg:rgba(0,184,74,.1);
+  --red:#e0143c;--red-bg:rgba(224,20,60,.08);
+  --gold:#e6a800;--gold-bg:rgba(230,168,0,.1);
+  --blue:#1a6dff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);color:var(--text-primary);min-height:100vh;transition:background .3s,color .3s}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg-secondary)}::-webkit-scrollbar-thumb{background:var(--border-light);border-radius:3px}
+
+/* Header */
+.header{height:56px;background:var(--bg-secondary);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:12px;position:sticky;top:0;z-index:50}
+.header-left{display:flex;align-items:center;gap:12px}
+.logo-area{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#00c853,#2979ff);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:#fff}
+.logo-text{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;color:var(--text-primary);letter-spacing:-.5px}
+.logo-text span{color:var(--green)}
+.nav-sep{width:1px;height:24px;background:var(--border);margin:0 8px}
+.page-title{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--text-secondary)}
+
+.header-right{display:flex;align-items:center;gap:10px}
+.btn-sm{padding:7px 13px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:all .2s}
+.btn-sm:hover{border-color:var(--border-light);background:var(--bg-secondary)}
+.theme-toggle{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--text-secondary);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px}
+.theme-toggle:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Layout */
+.container{max-width:1000px;margin:0 auto;padding:24px 18px}
+
+/* Filters */
+.filters{background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.filter-group{display:flex;flex-direction:column;gap:6px}
+.filter-label{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);font-weight:700}
+.select{width:100%;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);font-family:inherit;font-size:12px;outline:none}
+.select:focus{border-color:var(--green)}
+
+/* Transaction List */
+.transactions-container{display:flex;flex-direction:column;gap:12px}
+.transaction-item{background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:16px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;transition:all .2s}
+.transaction-item:hover{border-color:var(--green);box-shadow:0 4px 12px rgba(0,200,83,.1)}
+
+.tx-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.tx-icon.deposit{background:var(--green-bg);color:var(--green)}
+.tx-icon.withdrawal{background:var(--red-bg);color:var(--red)}
+.tx-icon.credit{background:var(--blue)20;color:var(--blue)}
+.tx-icon.debit{background:var(--red-bg);color:var(--red)}
+
+.tx-info h3{font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:4px}
+.tx-info p{font-size:12px;color:var(--text-secondary)}
+.tx-info .tx-ref{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted)}
+
+.tx-amount{text-align:right;display:flex;flex-direction:column;gap:4px}
+.amount-value{font-size:16px;font-weight:700;font-family:'Space Grotesk',sans-serif}
+.amount-value.positive{color:var(--green)}
+.amount-value.negative{color:var(--red)}
+.tx-status{font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:700;padding:4px 10px;border-radius:6px;width:fit-content}
+.tx-status.completed{background:var(--green-bg);color:var(--green)}
+.tx-status.pending{background:var(--gold-bg);color:var(--gold)}
+.tx-status.failed{background:var(--red-bg);color:var(--red)}
+
+/* Empty State */
+.empty-state{background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:48px 24px;text-align:center}
+.empty-state svg{width:64px;height:64px;margin:0 auto 16px;opacity:.3}
+.empty-state h3{font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px}
+.empty-state p{font-size:13px;color:var(--text-secondary)}
+
+/* Stats */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:24px}
+.stat-card{background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:16px}
+.stat-label{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);font-weight:700;margin-bottom:8px}
+.stat-value{font-size:20px;font-weight:700;color:var(--text-primary);font-family:'Space Grotesk',sans-serif}
+
+/* Loading */
+.loading{text-align:center;padding:32px;color:var(--text-secondary)}
+.spinner{display:inline-block;width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Mobile */
+@media(max-width:768px){
+  .transaction-item{grid-template-columns:auto 1fr;gap:12px}
+  .tx-amount{text-align:left;grid-column:2;order:-1}
+  .filters{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-left">
+    <a href="/" class="logo-area">
+      <div class="logo-icon">⚡</div>
+      <div class="logo-text">Swift <span>Trades</span></div>
+    </a>
+    <div class="nav-sep"></div>
+    <div class="page-title">Transaction History</div>
+  </div>
+  <div class="header-right">
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+    <button class="btn-sm" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Stats -->
+  <div class="stats-grid" id="statsContainer" style="display:none">
+    <div class="stat-card">
+      <div class="stat-label">Total Deposits</div>
+      <div class="stat-value" id="totalDeposits">KES 0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Withdrawals</div>
+      <div class="stat-value" id="totalWithdrawals">KES 0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Pending Transactions</div>
+      <div class="stat-value" id="pendingCount">0</div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <div class="filter-group">
+      <label class="filter-label">Type</label>
+      <select class="select" id="filterType" onchange="filterTransactions()">
+        <option value="">All Types</option>
+        <option value="deposit">Deposits</option>
+        <option value="withdrawal">Withdrawals</option>
+        <option value="manual_credit">Manual Credits</option>
+        <option value="manual_debit">Manual Debits</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label class="filter-label">Status</label>
+      <select class="select" id="filterStatus" onchange="filterTransactions()">
+        <option value="">All Statuses</option>
+        <option value="completed">Completed</option>
+        <option value="pending">Pending</option>
+        <option value="failed">Failed</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label class="filter-label">Sort By</label>
+      <select class="select" id="sortBy" onchange="filterTransactions()">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="amount-high">Highest Amount</option>
+        <option value="amount-low">Lowest Amount</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Transactions List -->
+  <div id="loadingState" class="loading">
+    <div class="spinner"></div>
+    <p>Loading transactions...</p>
+  </div>
+  
+  <div id="emptyState" class="empty-state" style="display:none">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h3>No Transactions</h3>
+    <p>You haven't made any transactions yet. Start trading or make a deposit to see your history here.</p>
+  </div>
+
+  <div id="transactionsContainer" class="transactions-container"></div>
+</div>
+
+<script>
+// Check if logged in
+const user = JSON.parse(localStorage.getItem('swifttradesUser') || 'null');
+if (!user || !user.username) {
+  window.location.replace('/login.html');
+}
+
+let allTransactions = [];
+
+async function loadTransactions() {
+  try {
+    const username = user.username;
+    
+    console.log('Fetching transactions for:', username);
+    const response = await fetch(`/api/transactions?username=${encodeURIComponent(username)}`);
+    const data = await response.json();
+    
+    if (!data.success) {
+      console.error('Error:', data.error);
+      showError('Failed to load transactions: ' + data.error);
+      return;
+    }
+
+    allTransactions = data.transactions || [];
+    console.log('Loaded transactions:', allTransactions.length);
+    
+    if (allTransactions.length === 0) {
+      showEmptyState();
+    } else {
+      document.getElementById('loadingState').style.display = 'none';
+      updateStats(allTransactions);
+      filterTransactions();
+    }
+    
+  } catch (err) {
+    console.error('Error loading transactions:', err);
+    showError('Failed to load transactions: ' + err.message);
+  }
+}
+
+function filterTransactions() {
+  const typeFilter = document.getElementById('filterType').value;
+  const statusFilter = document.getElementById('filterStatus').value;
+  const sortBy = document.getElementById('sortBy').value;
+
+  let filtered = allTransactions.slice();
+
+  if (typeFilter) {
+    filtered = filtered.filter(t => t.type === typeFilter);
+  }
+
+  if (statusFilter) {
+    filtered = filtered.filter(t => t.status === statusFilter);
+  }
+
+  // Sort
+  filtered.sort((a, b) => {
+    switch(sortBy) {
+      case 'oldest':
+        return new Date(a.created_at) - new Date(b.created_at);
+      case 'amount-high':
+        return b.amount - a.amount;
+      case 'amount-low':
+        return a.amount - b.amount;
+      case 'newest':
+      default:
+        return new Date(b.created_at) - new Date(a.created_at);
+    }
+  });
+
+  renderTransactions(filtered);
+}
+
+function renderTransactions(transactions) {
+  const container = document.getElementById('transactionsContainer');
+  
+  if (transactions.length === 0) {
+    showEmptyState();
+    container.innerHTML = '';
+    return;
+  }
+
+  document.getElementById('emptyState').style.display = 'none';
+  container.innerHTML = transactions.map(tx => `
+    <div class="transaction-item">
+      <div class="tx-icon ${getTxClass(tx.type)}">
+        ${getTxIcon(tx.type)}
+      </div>
+      <div class="tx-info">
+        <h3>${getTxTitle(tx)}</h3>
+        <p>${formatDate(tx.created_at)}</p>
+        <div class="tx-ref">Ref: ${tx.reference}</div>
+      </div>
+      <div class="tx-amount">
+        <div class="amount-value ${tx.type.includes('credit') || tx.type === 'deposit' ? 'positive' : 'negative'}">
+          ${tx.type.includes('credit') || tx.type === 'deposit' ? '+' : '-'} KES ${formatAmount(tx.amount)}
+        </div>
+        <div class="tx-status ${tx.status}">${tx.status}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function getTxClass(type) {
+  if (type.includes('credit') || type === 'deposit') return 'deposit';
+  if (type.includes('debit') || type === 'withdrawal') return 'withdrawal';
+  return 'credit';
+}
+
+function getTxIcon(type) {
+  if (type.includes('credit') || type === 'deposit') return '📥';
+  if (type.includes('debit') || type === 'withdrawal') return '📤';
+  return '💳';
+}
+
+function getTxTitle(tx) {
+  const titles = {
+    'deposit': 'Deposit',
+    'withdrawal': 'Withdrawal',
+    'manual_credit': 'Manual Credit',
+    'manual_debit': 'Manual Debit'
+  };
+  return titles[tx.type] || tx.type;
+}
+
+function formatAmount(amount) {
+  return Number(amount).toLocaleString('en-KE', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+}
+
+function formatDate(isoDate) {
+  if (!isoDate) return 'N/A';
+  const date = new Date(isoDate);
+  const now = new Date();
+  const diff = now - date;
+  
+  // Less than a minute
+  if (diff < 60000) return 'Just now';
+  
+  // Less than an hour
+  if (diff < 3600000) return Math.floor(diff / 60000) + 'm ago';
+  
+  // Less than a day
+  if (diff < 86400000) return Math.floor(diff / 3600000) + 'h ago';
+  
+  // Less than a week
+  if (diff < 604800000) return Math.floor(diff / 86400000) + 'd ago';
+  
+  // Format as date
+  return date.toLocaleDateString('en-KE');
+}
+
+function updateStats(transactions) {
+  const deposits = transactions.filter(t => t.type === 'deposit').reduce((s, t) => s + Number(t.amount), 0);
+  const withdrawals = transactions.filter(t => t.type === 'withdrawal').reduce((s, t) => s + Number(t.amount), 0);
+  const pending = transactions.filter(t => t.status === 'pending').length;
+
+  document.getElementById('totalDeposits').textContent = `KES ${formatAmount(deposits)}`;
+  document.getElementById('totalWithdrawals').textContent = `KES ${formatAmount(withdrawals)}`;
+  document.getElementById('pendingCount').textContent = pending;
+
+  if (transactions.length > 0) {
+    document.getElementById('statsContainer').style.display = 'grid';
+  }
+}
+
+function showEmptyState() {
+  document.getElementById('loadingState').style.display = 'none';
+  document.getElementById('emptyState').style.display = 'block';
+  document.getElementById('transactionsContainer').innerHTML = '';
+}
+
+function showError(message) {
+  document.getElementById('loadingState').innerHTML = `
+    <div style="color:var(--red)">${message}</div>
+  `;
+}
+
+function toggleTheme() {
+  const isLight = document.body.classList.toggle('light-mode');
+  localStorage.setItem('swifttradesTheme', isLight ? 'light' : 'dark');
+}
+
+function logout() {
+  if (confirm('Are you sure you want to log out?')) {
+    localStorage.removeItem('swifttradesUser');
+    window.location.replace('/login.html');
+  }
+}
+
+// Load theme
+if (localStorage.getItem('swifttradesTheme') === 'light') {
+  document.body.classList.add('light-mode');
+}
+
+// Load transactions on page load
+loadTransactions();
+</script>
+</body>
+</html>
