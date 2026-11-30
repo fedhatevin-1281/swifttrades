@@ -3021,6 +3021,10 @@
           <button class="tf-btn" onclick="setTF(this,5)">5s</button>
           <button class="tf-btn" onclick="setTF(this,10)">10s</button>
           <button class="tf-btn" onclick="setTF(this,30)">30s</button>
+          <div style="border-left: 1px solid var(--chart-label); margin: 0 6px;"></div>
+          <button class="tf-btn" onclick="zoomChart(-1)" title="Zoom Out">−</button>
+          <button class="tf-btn" onclick="zoomChart(1)" title="Zoom In">+</button>
+          <button class="tf-btn" onclick="resetZoom()" title="Reset Zoom">↺</button>
         </div>
         <!-- Autosell HUD -->
         <div class="autosell-hud" id="autosellHud" bis_skin_checked="1">
@@ -3651,6 +3655,8 @@
     const cv = document.getElementById('chartCanvas');
     const cx = cv.getContext('2d');
     let W = 0, H = 0;
+    let chartZoomLevel = 1; // 1 = normal, > 1 = zoomed in, < 1 = zoomed out
+    let chartPanOffset = 0; // Offset for panning when zoomed
 
     function chartColors() {
       const s = getComputedStyle(document.body);
@@ -3688,8 +3694,12 @@
       if (prices.length < 2) return;
       const pad = { t: 30, b: 16, l: 46, r: 12 }, cW = W - pad.l - pad.r, cH = H - pad.t - pad.b;
       const yMax = CFG.Y_MAX, yMin = -CFG.Y_MAX, yRange = yMax - yMin;
-      const xStep = cW / (CFG.MAX_PTS - 1), si = CFG.MAX_PTS - prices.length;
-      const toX = i => pad.l + (si + i) * xStep, toY = v => pad.t + cH - ((v - yMin) / yRange) * cH;
+      
+      const baseXStep = cW / (CFG.MAX_PTS - 1);
+      const xStep = baseXStep * chartZoomLevel;
+      const si = CFG.MAX_PTS - prices.length;
+      const toX = i => pad.l + (si + i) * xStep + chartPanOffset;
+      const toY = v => pad.t + cH - ((v - yMin) / yRange) * cH;
       const zeroY = toY(0);
 
       // Grid
@@ -3842,6 +3852,67 @@
         cx.textAlign = 'right';
       }
     }
+
+    function zoomChart(direction) {
+      const zoomStep = 0.2;
+      const minZoom = 0.5;
+      const maxZoom = 3;
+      
+      if (direction > 0) {
+        chartZoomLevel = Math.min(chartZoomLevel + zoomStep, maxZoom);
+      } else {
+        chartZoomLevel = Math.max(chartZoomLevel - zoomStep, minZoom);
+      }
+      
+      constrainPan();
+      playSound('click');
+    }
+
+    function resetZoom() {
+      chartZoomLevel = 1;
+      chartPanOffset = 0;
+      playSound('click');
+    }
+
+    function constrainPan() {
+      if (chartZoomLevel <= 1) {
+        chartPanOffset = 0;
+        return;
+      }
+      
+      const pad = { l: 46, r: 12 };
+      const cW = W - pad.l - pad.r;
+      const baseXStep = cW / (CFG.MAX_PTS - 1);
+      const maxOffset = baseXStep * (CFG.MAX_PTS - 1) * (chartZoomLevel - 1);
+      
+      chartPanOffset = Math.max(-maxOffset, Math.min(0, chartPanOffset));
+    }
+
+    function panChart(direction) {
+      if (chartZoomLevel <= 1) return;
+      
+      const pad = { l: 46, r: 12 };
+      const cW = W - pad.l - pad.r;
+      const baseXStep = cW / (CFG.MAX_PTS - 1);
+      const panStep = baseXStep * 5;
+      
+      chartPanOffset += direction * panStep;
+      constrainPan();
+    }
+
+    // Add mouse wheel zoom support
+    cv.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      zoomChart(e.deltaY > 0 ? -1 : 1);
+    }, { passive: false });
+
+    // Add arrow key pan support
+    document.addEventListener('keydown', (e) => {
+      if (chartZoomLevel > 1) {
+        if (e.key === 'ArrowLeft') { panChart(-1); e.preventDefault(); }
+        if (e.key === 'ArrowRight') { panChart(1); e.preventDefault(); }
+      }
+    });
 
     // ═══════════════════════════════════════════
     // HUD UPDATES & ENGINE TICK
@@ -4884,14 +4955,14 @@
         return;
       }
 
-      const minDep = CFG.MIN_DEPOSIT || 10;
-      if (selectedAmount < minDep) {
-        const minLabel = `$${minDep} USD`;
+      const minDepUsd = KSH_MIN_DEPOSIT / usdRate;
+      if (selectedAmount < minDepUsd) {
+        const minLabel = `KES ${KSH_MIN_DEPOSIT} ($${minDepUsd.toFixed(2)} USD)`;
         status.innerHTML = `<span style="color:var(--red)">Minimum deposit is ${minLabel}</span>`;
         return;
       }
 
-      const kesAmount = Math.round(selectedAmount);
+      const kesAmount = Math.round(selectedAmount * usdRate);
       btn.disabled = true; btn.textContent = 'Sending M-Pesa STK...';
       status.innerHTML = '<span style="color:var(--gold)">⚡ Sending M-Pesa prompt to ' + phone + '...</span>';
 
