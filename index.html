@@ -151,19 +151,6 @@
       background: #f1f5f9
     }
 
-    body.light-mode .chat-sidebar {
-      background: #ffffff;
-      border-color: #e2e8f0
-    }
-
-    body.light-mode .chat-header {
-      border-color: #e2e8f0
-    }
-
-    body.light-mode .chat-input-area {
-      border-color: #e2e8f0
-    }
-
     body.light-mode .header {
       background: #ffffff;
       border-color: #e2e8f0
@@ -236,29 +223,6 @@
     body.light-mode .quick-amt:hover {
       border-color: var(--green);
       color: var(--green)
-    }
-
-    body.light-mode .chat-input {
-      background: #fff;
-      border-color: #d0d5e0;
-      color: #1a1d26
-    }
-
-    body.light-mode .chat-msg.user {
-      background: #f0f2f8;
-      color: #4a5568
-    }
-
-    body.light-mode .chat-msg.win {
-      background: rgba(0, 184, 74, .08);
-      border-left-color: var(--green);
-      color: #00863a
-    }
-
-    body.light-mode .chat-msg.bonus {
-      background: rgba(230, 168, 0, .08);
-      border-left-color: var(--gold);
-      color: #9a7000
     }
 
     body.light-mode .tf-btn {
@@ -752,146 +716,6 @@
       }
     }
 
-    /* Chat */
-    .chat-sidebar {
-      width: 280px;
-      background: var(--bg-secondary);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
-      transition: background .35s, border-color .35s
-    }
-
-    .chat-header {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: border-color .35s
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green-glow);
-      animation: livePulse 2s infinite
-    }
-
-    @keyframes livePulse {
-
-      0%,
-      100% {
-        opacity: 1
-      }
-
-      50% {
-        opacity: .4
-      }
-    }
-
-    .chat-header-title {
-      font-weight: 600;
-      font-size: 13px
-    }
-
-    .online-count {
-      margin-left: auto;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      color: var(--text-muted)
-    }
-
-    .chat-messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px
-    }
-
-    .chat-msg {
-      font-size: 11.5px;
-      line-height: 1.5;
-      padding: 5px 8px;
-      border-radius: 6px;
-      animation: msgSlide .25s ease;
-      word-break: break-word
-    }
-
-    @keyframes msgSlide {
-      from {
-        opacity: 0;
-        transform: translateY(6px)
-      }
-
-      to {
-        opacity: 1;
-        transform: none
-      }
-    }
-
-    .chat-msg.win {
-      background: var(--green-bg);
-      border-left: 2px solid var(--green);
-      color: var(--green)
-    }
-
-    .chat-msg.bonus {
-      background: var(--gold-bg);
-      border-left: 2px solid var(--gold);
-      color: var(--gold)
-    }
-
-    .chat-msg.user {
-      background: var(--bg-card);
-      color: var(--text-secondary)
-    }
-
-    .chat-msg .name {
-      font-weight: 600
-    }
-
-    .chat-input-area {
-      padding: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 6px;
-      transition: border-color .35s
-    }
-
-    .chat-input {
-      flex: 1;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 10px;
-      color: var(--text-primary);
-      font-size: 12px;
-      font-family: inherit;
-      outline: none
-    }
-
-    .chat-input:focus {
-      border-color: var(--border-light)
-    }
-
-    .chat-send-btn {
-      background: var(--green);
-      color: #000;
-      border: none;
-      border-radius: 6px;
-      padding: 0 12px;
-      font-weight: 700;
-      font-size: 11px;
-      cursor: pointer;
-      letter-spacing: .5px
-    }
-
     .trade-center {
       flex: 1;
       display: flex;
@@ -1059,6 +883,76 @@
       display: flex;
       gap: 6px;
       z-index: 10
+    }
+
+    .analysis-panel {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 220px;
+      padding: 11px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 9px;
+      background: var(--bg-secondary);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+      backdrop-filter: blur(8px);
+      color: var(--text-primary);
+      display: none;
+      z-index: 10
+    }
+
+    .analysis-panel.open { display: block }
+
+    .analysis-header, .analysis-metrics, .analysis-metric {
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .analysis-header {
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      font-weight: 700
+    }
+
+    .analysis-signal {
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font: 700 10px 'JetBrains Mono', monospace
+    }
+
+    .analysis-signal.buy { color: var(--green); background: var(--green-bg) }
+    .analysis-signal.sell { color: var(--red); background: var(--red-bg) }
+
+    .analysis-metrics { gap: 8px }
+
+    .analysis-metric {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      min-width: 0
+    }
+
+    .analysis-metric span {
+      color: var(--text-muted);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: .4px
+    }
+
+    .analysis-metric strong {
+      font: 600 10px 'JetBrains Mono', monospace;
+      white-space: nowrap
+    }
+
+    .analysis-note {
+      margin-top: 9px;
+      color: var(--text-muted);
+      font-size: 9px;
+      line-height: 1.4
     }
 
     .tf-btn {
@@ -2353,43 +2247,7 @@
       height: 20px
     }
 
-    .mobile-chat-toggle {
-      display: none;
-      position: fixed;
-      bottom: 68px;
-      right: 16px;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--green);
-      color: #000;
-      border: none;
-      cursor: pointer;
-      z-index: 200;
-      box-shadow: 0 4px 16px var(--green-glow);
-      font-size: 18px;
-      align-items: center;
-      justify-content: center
-    }
-
     @media(max-width:900px) {
-      .chat-sidebar {
-        display: none
-      }
-
-      .chat-sidebar.mobile-open {
-        display: flex;
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        z-index: 300;
-        background: var(--bg-secondary)
-      }
-
-      .mobile-chat-toggle {
-        display: flex
-      }
-
       .inst-stats {
         display: none
       }
@@ -2542,6 +2400,13 @@
         gap: 4px
       }
 
+      .analysis-panel {
+        right: 6px;
+        bottom: 6px;
+        width: 205px;
+        padding: 9px 10px
+      }
+
       .tf-btn {
         padding: 3px 7px;
         font-size: 10px;
@@ -2665,19 +2530,6 @@
         right: 0;
         z-index: 100;
         width: 100%
-      }
-
-      .mobile-chat-toggle {
-        bottom: calc(56px + 12px + env(safe-area-inset-bottom));
-        right: 12px;
-        width: 44px;
-        height: 44px;
-        font-size: 18px
-      }
-
-      .chat-sidebar.mobile-open {
-        bottom: 56px;
-        inset: 48px 0 56px 0
       }
 
       .modal-box {
@@ -2819,11 +2671,11 @@
     </a>
     <div class="header-center" bis_skin_checked="1">
       <div class="header-stat" bis_skin_checked="1"><span class="header-stat-label">24h Volume</span><span
-          class="header-stat-val" id="stat24Volume" style="color:var(--green)">$4.8M</span></div>
+          class="header-stat-val" id="stat24Volume" style="color:var(--green)">$36.9K</span></div>
       <div class="header-stat" bis_skin_checked="1"><span class="header-stat-label">Traders Online</span><span
           class="header-stat-val" id="onlineTraders">1,284</span></div>
       <div class="header-stat" bis_skin_checked="1"><span class="header-stat-label">Total Payouts</span><span
-          class="header-stat-val" id="statTotalPayouts" style="color:var(--gold)">$32.4M</span></div>
+          class="header-stat-val" id="statTotalPayouts" style="color:var(--gold)">$249.2K</span></div>
     </div>
     <div class="header-right" bis_skin_checked="1">
       <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light/dark mode"
@@ -2835,8 +2687,8 @@
         title="Switch between demo and real trading">Demo</button>
 
       <div class="balance-pill" onclick="openDeposit()" title="Click to deposit" bis_skin_checked="1">
-        <div class="icon" id="headerBalIcon" bis_skin_checked="1">K</div>
-        <div class="val" id="headerBalance" bis_skin_checked="1">12,400.00</div>
+        <div class="icon" id="headerBalIcon" bis_skin_checked="1">$</div>
+        <div class="val" id="headerBalance" bis_skin_checked="1">95.38</div>
       </div>
 
       <!-- Header Action Buttons (Deposit + and Withdraw -) -->
@@ -2902,102 +2754,6 @@
 
   <!-- MAIN LAYOUT -->
   <div class="main-layout" bis_skin_checked="1">
-    <!-- CHAT SIDEBAR -->
-    <div class="chat-sidebar" id="chatSidebar" bis_skin_checked="1">
-      <div class="chat-header" bis_skin_checked="1">
-        <div class="live-dot" bis_skin_checked="1"></div>
-        <span class="chat-header-title">Live Activity</span>
-        <span class="online-count" id="chatOnline">1,284 online</span>
-        <button onclick="closeMobileChat()"
-          style="display:none;margin-left:8px;background:transparent;border:1px solid var(--border);color:var(--text-secondary);border-radius:4px;padding:2px 8px;cursor:pointer;font-size:11px"
-          class="mobile-chat-close">✕</button>
-      </div>
-      <div class="chat-messages" id="chatMessages" bis_skin_checked="1">
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Trader101 on withdrawal of $195.00
-          🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @AlphaWave on withdrawal of $250.00
-          🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @PeakRider on withdrawal of $345.00
-          🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @DeltaFX on withdrawal of $200.00 🎉🎉
-        </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @SwiftTrade on withdrawal of $345.00
-          🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Nova77 on withdrawal of $100.00 🎉🎉
-        </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of $345.00 🎉🎉
-        </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vortex09 on withdrawal of $395.00
-          🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Zenith40 on withdrawal of $124.00
-          🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Pulse88 on withdrawal of $2000.00
-          🎉🎉</div>
-        <div class="chat-msg bonus" bis_skin_checked="1">Orbit25: Swift Trades bonus of $10.00 received! 🎁</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Nexus18 on withdrawal of $1500.00
-          🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Solace28 on withdrawal of $100.00
-          🎉🎉</div>
-        <div class="chat-msg user" bis_skin_checked="1"><span class="name">Echo42:</span> Trade smart with the wave 📈
-        </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Flemzy11 on earning $1,800.00 on
-          Swift Trades 🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Matrix33 on withdrawal of $300.00
-          🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Flemzy11 on earning $1,800.00 on
-          Swift Trades 🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of $195.00 🎉🎉
-        </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of $1200.00 🎉🎉
-        </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Trader101 on withdrawal of $1200.00
-          🎉🎉</div>
-        <div class="chat-msg user" bis_skin_checked="1"><span class="name">Horizon56:</span> Swift Trades is flying 🚀
-        </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Cipher30 on withdrawal of $500.00
-          🎉🎉</div>
-        <div class="chat-msg bonus" bis_skin_checked="1">Kinetix: Bonus of $10.00 has been credited 🎁</div>
-        <div class="chat-msg user" bis_skin_checked="1"><span class="name">Flux81:</span> Fastest instant withdrawals!
-        </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Apex99 on withdrawal of $2000.00 🎉🎉
-        </div>
-        <div class="chat-msg bonus" bis_skin_checked="1">Solace28: Bonus of $10.00 has been credited 🎁</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vanguard on withdrawal of $150.00
-          🎉🎉</div>
-        <div class="chat-msg user" bis_skin_checked="1"><span class="name">Vertex72:</span> Fastest instant withdrawals!
-        </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vortex09 on withdrawal of $700.00
-          🎉🎉</div>
-        <div class="chat-msg bonus" bis_skin_checked="1">Momentum44: Bonus of $10.00 has been credited 🎁</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Quantum19 on withdrawal of $500.00
-          🎉🎉</div>
-        <div class="chat-msg bonus" bis_skin_checked="1">Nova77: Bonus of $10.00 has been credited 🎁</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Pulse88 on withdrawal of $345.00 🎉🎉
-        </div>
-        <div class="chat-msg user" bis_skin_checked="1"><span class="name">Orbit25:</span> Swift Trades is flying 🚀</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @PeakRider on withdrawal of $650.00
-          🎉🎉</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Vertex72 on withdrawal of $500.00
-          🎉🎉</div>
-        <div class="chat-msg user" bis_skin_checked="1"><span class="name">Apex99:</span> Green spike incoming!</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @PeakRider on withdrawal of $159.00
-          🎉🎉</div>
-        <div class="chat-msg user" bis_skin_checked="1"><span class="name">Trader101:</span> Fastest instant
-          withdrawals!</div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Signal84 on withdrawal of $700.00
-          🎉🎉</div>
-        <div class="chat-msg user" bis_skin_checked="1"><span class="name">Vector12:</span> Trade smart with the wave 📈
-        </div>
-        <div class="chat-msg win" bis_skin_checked="1">System: CONGRATULATIONS @Momentum44 on withdrawal of $300.00
-          🎉🎉</div>
-      </div>
-      <div class="chat-input-area" bis_skin_checked="1">
-        <input class="chat-input" id="chatInput" placeholder="Say something..."
-          onkeydown="if(event.key==='Enter')sendUserChat()">
-        <button class="chat-send-btn" onclick="sendUserChat()">SEND</button>
-      </div>
-    </div>
-
     <!-- TRADE CENTER -->
     <div class="trade-center" bis_skin_checked="1">
       <div class="instrument-bar" bis_skin_checked="1">
@@ -3026,7 +2782,20 @@
           <button class="tf-btn" onclick="zoomChart(-1)" title="Zoom Out">−</button>
           <button class="tf-btn" onclick="zoomChart(1)" title="Zoom In">+</button>
           <button class="tf-btn" onclick="resetZoom()" title="Reset Zoom">↺</button>
+          <button class="tf-btn" id="analysisToggle" type="button" aria-expanded="false" onclick="toggleAnalysis()">Analysis</button>
         </div>
+        <section class="analysis-panel" id="analysisPanel" aria-label="Technical analysis">
+          <div class="analysis-header">
+            <span>Technical read</span>
+            <span class="analysis-signal" id="analysisSignal">Collecting</span>
+          </div>
+          <div class="analysis-metrics">
+            <div class="analysis-metric"><span>MA 5</span><strong id="analysisFast">—</strong></div>
+            <div class="analysis-metric"><span>MA 14</span><strong id="analysisSlow">—</strong></div>
+            <div class="analysis-metric"><span>RSI 14</span><strong id="analysisRsi">—</strong></div>
+          </div>
+          <p class="analysis-note">BUY / SELL / WAIT reflects recent chart data only. It is not a forecast or guarantee.</p>
+        </section>
         <!-- Autosell HUD -->
         <div class="autosell-hud" id="autosellHud" bis_skin_checked="1">
           <div class="row" bis_skin_checked="1"><span class="label">Time Left</span>&nbsp;<span class="val"
@@ -3041,13 +2810,13 @@
           <span class="trade-label">Stake Amount</span>
           <div class="amount-input-wrap" bis_skin_checked="1">
             <span class="amount-currency" id="stakeCurrency">$</span>
-            <input class="amount-input" type="number" id="stakeInput" value="100" min="600" step="10"
+            <input class="amount-input" type="number" id="stakeInput" value="4.62" min="4.62" step="0.01"
               oninput="this.dataset.modified='true'" max="50000">
           </div>
           <div class="quick-amounts" id="quickAmountsWrap" bis_skin_checked="1"><button class="quick-amt"
-              onclick="setStake(600)">600</button><button class="quick-amt"
-              onclick="setStake(1200)">1,200</button><button class="quick-amt"
-              onclick="setStake(3000)">3,000</button><button class="quick-amt" onclick="setStake(6000)">6,000</button>
+              onclick="setStake(4.62)">4.62</button><button class="quick-amt"
+              onclick="setStake(9.23)">9.23</button><button class="quick-amt"
+              onclick="setStake(23.08)">23.08</button><button class="quick-amt" onclick="setStake(46.15)">46.15</button>
           </div>
         </div>
         <div class="timer-section" bis_skin_checked="1">
@@ -3078,9 +2847,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Mobile Chat FAB -->
-  <button class="mobile-chat-toggle" onclick="toggleMobileChat()" aria-label="Open Chat">💬</button>
 
   <!-- Mobile Navigation Bar -->
   <div class="mobile-nav" bis_skin_checked="1">
@@ -3142,7 +2908,7 @@
         </div>
         <div id="usdCustomWrap" class="dep-custom-wrap" style="display:none;margin-bottom:10px" bis_skin_checked="1">
           <label class="modal-input-label">Enter USD Amount</label>
-          <input class="modal-input" type="number" id="depAmtUsd" placeholder="Min: $2.33 (300 KSH)" min="2.33" step="0.01"
+          <input class="modal-input" type="number" id="depAmtUsd" placeholder="Min: $2.31 (300 KSH)" min="2.31" step="0.01"
             oninput="onCustomInput(this)" style="margin-bottom:0">
         </div>
       </div>
@@ -3195,7 +2961,7 @@
           id="withdrawBalance">$ 0.00</span>
       </div>
       <label class="modal-input-label" id="withdrawAmtLabel">Amount (USD)</label>
-      <input class="modal-input" type="number" id="withdrawAmount" placeholder="e.g. 500" min="1">
+      <input class="modal-input" type="number" id="withdrawAmount" placeholder="e.g. 5.00" min="0.01" step="0.01">
       <label class="modal-input-label">Registered Phone / Account</label>
       <div class="modal-input" id="withdrawPhoneDisplay"
         style="background:rgba(255,255,255,.05);color:var(--text-secondary);cursor:not-allowed;font-family:'JetBrains Mono',monospace;letter-spacing:1px;user-select:none"
@@ -3214,11 +2980,11 @@
     <div class="modal-box" bis_skin_checked="1">
       <div class="result-icon win" id="resultIcon" bis_skin_checked="1">✓</div>
       <div class="result-title win" id="resultTitle" bis_skin_checked="1">Autosell Hit!</div>
-      <div class="result-amount" id="resultAmount" bis_skin_checked="1" style="color: rgb(0, 200, 83);">+ $ 1,800.00
+      <div class="result-amount" id="resultAmount" bis_skin_checked="1" style="color: rgb(0, 200, 83);">+ $ 13.85
       </div>
       <div class="result-details" id="resultDetails" bis_skin_checked="1">Type: <span>BUY</span><br>Multiplier: <span
-          style="color:#ffc107">×3.00</span><br>Stake: <span>$ 600.00</span><br>Total Payout: <span>$
-          1,800.00</span></div>
+          style="color:#ffc107">×3.00</span><br>Stake: <span>$ 4.62</span><br>Total Payout: <span>$
+          13.85</span></div>
       <button class="modal-btn modal-btn-ghost" onclick="closeResult()">Continue Trading</button>
     </div>
   </div>
@@ -3244,7 +3010,8 @@
 
     let depositCurrency = 'kes';
     let checkoutMethod = 'both';
-    let usdRate = 129.00;
+    const USD_KES_RATE = 130;
+    let usdRate = USD_KES_RATE;
     let KSH_MIN_DEPOSIT = 300;
     let selectedAmount = 0;
     let currentCheckoutTab = 'mpesa';
@@ -3260,8 +3027,8 @@
         headerIcon.textContent = '⏳';
         headerIcon.title = `${Object.keys(_pendingDeposits).length} deposit(s) pending`;
       } else if (headerIcon) {
-        headerIcon.textContent = 'K';
-        headerIcon.title = 'Balance (Click to deposit)';
+        headerIcon.textContent = '$';
+        headerIcon.title = 'Balance in USD (Click to deposit)';
       }
       
       Object.entries(_pendingDeposits).forEach(async ([ref, data]) => {
@@ -3331,18 +3098,18 @@
       } catch (e) { }
     }
 
-    // Currency Formatting Helpers - Platform trading and wallet balances are strictly in KES
+    // Balances and trade amounts are stored in KES and displayed in USD.
     function getCurrencyCode() {
-      return 'KES';
+      return 'USD';
     }
     function getCurrencyPrefix() {
-      return 'KES ';
+      return '$ ';
     }
     function formatCurrency(amount, includeSymbol = true) {
-      const num = parseFloat(amount) || 0;
+      const num = (parseFloat(amount) || 0) / USD_KES_RATE;
       const formatted = num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       if (!includeSymbol) return formatted;
-      return `KES ${formatted}`;
+      return `$ ${formatted}`;
     }
 
     // ═══════════════════════════════════════════
@@ -3903,6 +3670,41 @@
       }
     }
 
+    function toggleAnalysis() {
+      const panel = document.getElementById('analysisPanel');
+      const button = document.getElementById('analysisToggle');
+      if (!panel || !button) return;
+      const isOpen = panel.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    function updateAnalysis() {
+      if (prices.length < 15) return;
+      const recent = prices.slice(-15);
+      const average = values => values.reduce((sum, value) => sum + value, 0) / values.length;
+      const fast = average(recent.slice(-5));
+      const slow = average(recent.slice(-14));
+      let gains = 0, losses = 0;
+      for (let i = 1; i < recent.length; i++) {
+        const change = recent[i] - recent[i - 1];
+        if (change > 0) gains += change;
+        else losses -= change;
+      }
+      const rsi = losses === 0 ? (gains === 0 ? 50 : 100) : 100 - 100 / (1 + gains / losses);
+      const signal = fast > slow && rsi < 70 ? 'BUY' : fast < slow && rsi > 30 ? 'SELL' : 'WAIT';
+      const signalEl = document.getElementById('analysisSignal');
+      if (signalEl) {
+        signalEl.textContent = signal;
+        signalEl.className = 'analysis-signal' + (signal === 'BUY' ? ' buy' : signal === 'SELL' ? ' sell' : '');
+      }
+      const fastEl = document.getElementById('analysisFast');
+      const slowEl = document.getElementById('analysisSlow');
+      const rsiEl = document.getElementById('analysisRsi');
+      if (fastEl) fastEl.textContent = fast.toFixed(4);
+      if (slowEl) slowEl.textContent = slow.toFixed(4);
+      if (rsiEl) rsiEl.textContent = rsi.toFixed(0);
+    }
+
     function zoomChart(direction) {
       const zoomStep = 0.2;
       const minZoom = 0.5;
@@ -3987,7 +3789,7 @@
 
       const displayBal = isDemoMode ? demoBalance : balance;
       const balEl = document.getElementById('headerBalance');
-      if (balEl) balEl.textContent = displayBal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (balEl) balEl.textContent = formatCurrency(displayBal, false);
       const withBalEl = document.getElementById('withdrawBalance');
       if (withBalEl) withBalEl.textContent = formatCurrency(balance);
 
@@ -4015,6 +3817,7 @@
       if (prices.length > CFG.MAX_PTS) prices.shift();
       draw();
       updateHUD();
+      updateAnalysis();
       if (activeTrade && tradePhase === 'active') {
         if (typeof updateActiveButton === 'function') updateActiveButton();
         if (typeof updateAutosellHud === 'function') updateAutosellHud();
@@ -4158,8 +3961,8 @@
       const minWithdrawVal = parseFloat(savedCfg.minWithdraw ?? savedCfg.withdraw?.min_withdrawal ?? CFG.MIN_WITHDRAW);
       if (!isNaN(minWithdrawVal) && minWithdrawVal > 0) CFG.MIN_WITHDRAW = minWithdrawVal;
 
-      const usdRateVal = parseFloat(savedCfg.usdRate ?? savedCfg.payments?.usd_rate ?? usdRate);
-      if (!isNaN(usdRateVal) && usdRateVal > 0) usdRate = usdRateVal;
+      usdRate = USD_KES_RATE;
+      const usdRateVal = USD_KES_RATE;
 
       if (savedCfg.force_outcome || savedCfg.controls?.force_outcome) {
         platformForceOutcome = savedCfg.force_outcome || savedCfg.controls.force_outcome;
@@ -4205,10 +4008,10 @@
       if (headerBalIcon) headerBalIcon.textContent = '$';
 
       const statVol = document.getElementById('stat24Volume');
-      if (statVol) statVol.textContent = '$ 4.8M';
+      if (statVol) statVol.textContent = '$ 36.9K';
 
       const statPay = document.getElementById('statTotalPayouts');
-      if (statPay) statPay.textContent = '$ 32.4M';
+      if (statPay) statPay.textContent = '$ 249.2K';
 
       // Update Stake Controls in USD
       const stakeCur = document.getElementById('stakeCurrency');
@@ -4217,14 +4020,17 @@
       const stakeInput = document.getElementById('stakeInput');
       const minS = CFG.MIN_STAKE || 10;
       const maxS = CFG.MAX_STAKE || 50000;
+      const minUsd = minS / USD_KES_RATE;
+      const maxUsd = maxS / USD_KES_RATE;
       if (stakeInput) {
-        stakeInput.min = minS.toString();
-        stakeInput.max = maxS.toString();
+        stakeInput.min = minUsd.toFixed(2);
+        stakeInput.max = maxUsd.toFixed(2);
+        stakeInput.step = '0.01';
         const curVal = parseFloat(stakeInput.value);
-        if (isNaN(curVal) || curVal < minS) {
-          stakeInput.value = minS.toString();
-        } else if (curVal > maxS) {
-          stakeInput.value = maxS.toString();
+        if (isNaN(curVal) || curVal < minUsd) {
+          stakeInput.value = minUsd.toFixed(2);
+        } else if (curVal > maxUsd) {
+          stakeInput.value = maxUsd.toFixed(2);
         }
       }
 
@@ -4234,7 +4040,10 @@
         const base = minS;
         const amounts = [base, base * 2, base * 5, base * 10]
           .filter((v, i, a) => a.indexOf(v) === i && v <= maxS && v >= minS);
-        quickWrap.innerHTML = amounts.map(a => `<button class="quick-amt" onclick="setStake(${a})">${a.toLocaleString()}</button>`).join('');
+        quickWrap.innerHTML = amounts.map(a => {
+          const usdAmount = a / USD_KES_RATE;
+          return `<button class="quick-amt" onclick="setStake(${usdAmount.toFixed(2)})">${usdAmount.toFixed(2)}</button>`;
+        }).join('');
       }
 
       // Update Profit Bar
@@ -4253,6 +4062,12 @@
       if (wHint) {
         const minW = CFG.MIN_WITHDRAW || 100;
         wHint.innerHTML = `<span style="color:var(--gold)">ℹ</span> Minimum withdrawal is ${formatCurrency(minW)}. Dispatched instantly to your M-Pesa number.`;
+      }
+      const withdrawInput = document.getElementById('withdrawAmount');
+      if (withdrawInput) {
+        withdrawInput.min = ((CFG.MIN_WITHDRAW || 100) / USD_KES_RATE).toFixed(2);
+        withdrawInput.max = (balance / USD_KES_RATE).toFixed(2);
+        withdrawInput.step = '0.01';
       }
 
       updateHUD();
@@ -4334,7 +4149,7 @@
         const minWithdraw = parseFloat(s.minWithdraw ?? s.withdraw?.min_withdrawal ?? localCfg.minWithdraw ?? 5);
         const maxWithdraw = parseFloat(s.maxWithdraw ?? s.withdraw?.max_withdrawal ?? localCfg.maxWithdraw ?? 100000);
 
-        const usdRateVal = parseFloat(s.usdRate ?? s.payments?.usd_rate ?? localCfg.usdRate ?? 129.00);
+        const usdRateVal = USD_KES_RATE;
         const currency = (s.currency || s.payments?.deposit_currency || localCfg.currency || 'kes').toLowerCase();
 
         const forceOutcome = s.force_outcome || s.controls?.force_outcome || localCfg.force_outcome || 'auto';
@@ -4524,7 +4339,8 @@
 
       const minStake = CFG.MIN_STAKE || 10;
       const maxStake = CFG.MAX_STAKE || 50000;
-      const stake = parseFloat(document.getElementById('stakeInput').value) || 0;
+      const stakeUsd = parseFloat(document.getElementById('stakeInput').value) || 0;
+      const stake = stakeUsd * USD_KES_RATE;
       if (stake < minStake) {
         showToast('Minimum stake is ' + formatCurrency(minStake), { kind: 'warn' });
         return;
@@ -4823,8 +4639,6 @@
       showResult(won, stake, payout, entryRate, rate, type, reason);
       if (won) {
         launchCelebration();
-        const traderName = currentUser ? currentUser.username : (isDemo ? 'DemoTrader' : 'Guest');
-        setTimeout(() => addMsg(`System: CONGRATULATIONS @${traderName} on earning ${formatCurrency(payout)} on Swift Trades 🎉🎉`, 'win'), 400);
       }
 
       activeTrade = null; tradePhase = 'idle';
@@ -5111,7 +4925,7 @@
                 }
                 updateHUD();
 
-                status.innerHTML = `<span style="color:var(--green)">✓ Payment of $${kesAmount.toFixed(2)} USD Confirmed! Balance updated.</span>`;
+                status.innerHTML = `<span style="color:var(--green)">✓ Payment of $${selectedAmount.toFixed(2)} USD (KES ${kesAmount.toLocaleString()}) confirmed! Balance updated.</span>`;
                 btn.textContent = 'Payment Received! ✓';
                 launchCelebration();
                 saveTransaction({
@@ -5171,8 +4985,10 @@
       }
       const input = document.getElementById('withdrawAmount');
       if (input) {
-        input.min = minWithdraw.toString();
-        input.placeholder = `e.g. ${minWithdraw >= 100 ? minWithdraw * 5 : 500}`;
+        input.min = (minWithdraw / USD_KES_RATE).toFixed(2);
+        input.max = (balance / USD_KES_RATE).toFixed(2);
+        input.step = '0.01';
+        input.placeholder = `e.g. ${((minWithdraw >= 100 ? minWithdraw * 5 : 500) / USD_KES_RATE).toFixed(2)}`;
       }
       document.getElementById('withdrawBalance').textContent = formatCurrency(balance);
       document.getElementById('withdrawStatus').textContent = '';
@@ -5182,7 +4998,8 @@
 
     async function submitWithdrawal() {
       playSound('click');
-      const amount = parseFloat(document.getElementById('withdrawAmount').value) || 0;
+      const amountUsd = parseFloat(document.getElementById('withdrawAmount').value) || 0;
+      const amount = Math.round(amountUsd * USD_KES_RATE);
       const btn = document.getElementById('withdrawBtn');
       const status = document.getElementById('withdrawStatus');
       const minWithdraw = CFG.MIN_WITHDRAW || 100;
@@ -5354,77 +5171,6 @@
       if (dd && !e.target.closest('.user-menu')) dd.classList.remove('open');
     });
 
-    // ═══════════════════════════════════════════
-    // LIVE ACTIVITY CHAT SIMULATION
-    // ═══════════════════════════════════════════
-    const NAMES = ['Trader101', 'AlphaWave', 'PeakRider', 'DeltaFX', 'SwiftTrade', 'Nova77', 'Apex99', 'Vortex09', 'Zenith40', 'Pulse88', 'Momentum44', 'SparkLine', 'Crest21', 'Orbit25', 'Vector12', 'Signal84', 'Matrix33', 'Quantum19', 'Horizon56', 'Vertex72', 'Nexus18', 'Prism64', 'Cipher30', 'Echo42', 'Flux81', 'Titan15', 'Kinetix', 'Astro50', 'Solace28', 'Vanguard'];
-    const AMTS = [100, 124, 145, 150, 159, 195, 200, 250, 300, 345, 395, 450, 500, 650, 700, 800, 1000, 1200, 1500, 2000];
-    const chatEl = document.getElementById('chatMessages');
-
-    function addMsg(t, c = 'user') {
-      const d = document.createElement('div');
-      d.className = 'chat-msg ' + c;
-      d.innerHTML = t;
-      chatEl.appendChild(d);
-      chatEl.scrollTop = chatEl.scrollHeight;
-      while (chatEl.children.length > 80) chatEl.removeChild(chatEl.firstChild);
-    }
-
-    function sendUserChat() {
-      const i = document.getElementById('chatInput'), m = i.value.trim();
-      if (!m) return;
-      const username = currentUser ? currentUser.username : 'You';
-      addMsg(`<span class="name">${username}:</span> ${m}`, 'user');
-      i.value = '';
-    }
-
-    NAMES.slice(0, 10).forEach((n, i) => {
-      const a = AMTS[Math.floor(Math.random() * AMTS.length)];
-      const displayAmt = '$' + a.toFixed(2);
-      setTimeout(() => addMsg(`System: CONGRATULATIONS @${n} on withdrawal of ${displayAmt} 🎉🎉`, 'win'), i * 120);
-    });
-    setTimeout(() => {
-      const bAmt = '$10.00';
-      addMsg(`Orbit25: Swift Trades bonus of ${bAmt} received! 🎁`, 'bonus');
-    }, 1200);
-
-    setInterval(() => {
-      const n = NAMES[Math.floor(Math.random() * NAMES.length)], a = AMTS[Math.floor(Math.random() * AMTS.length)];
-      const displayAmt = '$' + a.toFixed(2);
-      addMsg(`System: CONGRATULATIONS @${n} on withdrawal of ${displayAmt} 🎉🎉`, 'win');
-    }, 3200 + Math.random() * 2500);
-
-    setInterval(() => {
-      if (Math.random() > .6) {
-        const n = NAMES[Math.floor(Math.random() * NAMES.length)];
-        const bAmt = '$10.00';
-        addMsg(`${n}: Bonus of ${bAmt} has been credited 🎁`, 'bonus');
-      }
-    }, 8000);
-
-    const uMsgs = ['Just cashed out $1,500 USD 🔥', 'Green spike incoming!', 'SELL SELL SELL', 'BUY now guys!', 'Swift Trades is flying 🚀', 'Trade smart with the wave 📈', 'Fastest instant withdrawals!'];
-    setInterval(() => {
-      if (Math.random() > .5) {
-        const n = NAMES[Math.floor(Math.random() * NAMES.length)], m = uMsgs[Math.floor(Math.random() * uMsgs.length)];
-        addMsg(`<span class="name">${n}:</span> ${m}`, 'user');
-      }
-    }, 5000 + Math.random() * 4000);
-
-    setInterval(() => {
-      const c = 1240 + Math.floor(Math.random() * 120);
-      document.getElementById('onlineTraders').textContent = c.toLocaleString();
-      document.getElementById('chatOnline').textContent = c.toLocaleString() + ' online';
-    }, 6000);
-
-    function toggleMobileChat() {
-      const s = document.getElementById('chatSidebar'), c = s.querySelector('.mobile-chat-close');
-      s.classList.toggle('mobile-open');
-      c.style.display = s.classList.contains('mobile-open') ? 'inline-block' : 'none';
-    }
-    function closeMobileChat() {
-      document.getElementById('chatSidebar').classList.remove('mobile-open');
-      document.getElementById('chatSidebar').querySelector('.mobile-chat-close').style.display = 'none';
-    }
   </script>
   <script type="module"
     src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"

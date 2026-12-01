@@ -122,15 +122,16 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
 </div>
 
 <div class="container">
+  <p style="font-size:11px;color:var(--text-muted);margin-bottom:14px">Amounts shown in USD; KES ledger values converted at 1 USD = 130 KES.</p>
   <!-- Stats -->
   <div class="stats-grid" id="statsContainer" style="display:none">
     <div class="stat-card">
       <div class="stat-label">Total Deposits</div>
-      <div class="stat-value" id="totalDeposits">KES 0</div>
+      <div class="stat-value" id="totalDeposits">$ 0.00</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Total Withdrawals</div>
-      <div class="stat-value" id="totalWithdrawals">KES 0</div>
+      <div class="stat-value" id="totalWithdrawals">$ 0.00</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Pending Transactions</div>
@@ -282,7 +283,7 @@ function renderTransactions(transactions) {
       </div>
       <div class="tx-amount">
         <div class="amount-value ${tx.type.includes('credit') || tx.type === 'deposit' ? 'positive' : 'negative'}">
-          ${tx.type.includes('credit') || tx.type === 'deposit' ? '+' : '-'} KES ${formatAmount(tx.amount)}
+          ${tx.type.includes('credit') || tx.type === 'deposit' ? '+' : '-'} $ ${formatAmount(tx.amount)}
         </div>
         <div class="tx-status ${tx.status}">${tx.status}</div>
       </div>
@@ -312,8 +313,9 @@ function getTxTitle(tx) {
   return titles[tx.type] || tx.type;
 }
 
+const USD_KES_RATE = 130;
 function formatAmount(amount) {
-  return Number(amount).toLocaleString('en-KE', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+  return (Number(amount) / USD_KES_RATE).toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
 }
 
 function formatDate(isoDate) {
@@ -343,8 +345,8 @@ function updateStats(transactions) {
   const withdrawals = transactions.filter(t => t.type === 'withdrawal').reduce((s, t) => s + Number(t.amount), 0);
   const pending = transactions.filter(t => t.status === 'pending').length;
 
-  document.getElementById('totalDeposits').textContent = `KES ${formatAmount(deposits)}`;
-  document.getElementById('totalWithdrawals').textContent = `KES ${formatAmount(withdrawals)}`;
+  document.getElementById('totalDeposits').textContent = `$ ${formatAmount(deposits)}`;
+  document.getElementById('totalWithdrawals').textContent = `$ ${formatAmount(withdrawals)}`;
   document.getElementById('pendingCount').textContent = pending;
 
   if (transactions.length > 0) {

@@ -14,7 +14,7 @@ module.exports = async function handler(req, res) {
       max_stake: 50000,
       min_deposit: 300,
       min_withdrawal: 100,
-      usd_rate: 129,
+      usd_rate: 130,
       user_outcomes: {}
     });
   }
@@ -55,7 +55,7 @@ module.exports = async function handler(req, res) {
       max_stake: Number(cfg.max_stake ?? 50000),
       min_deposit: Number(cfg.min_deposit ?? 300),
       min_withdrawal: Number(cfg.min_withdrawal ?? 100),
-      usd_rate: Number(cfg.usd_rate ?? 129),
+      usd_rate: 130,
       user_outcomes
     });
   } catch (err) {

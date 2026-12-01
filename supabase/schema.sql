@@ -33,7 +33,7 @@ create table if not exists public.platform_settings (
   max_stake numeric(12,2) not null default 50000.00,
   min_deposit numeric(12,2) not null default 300.00,
   min_withdrawal numeric(12,2) not null default 100.00,
-  usd_rate numeric(10,2) not null default 129.00,
+  usd_rate numeric(10,2) not null default 130.00,
   updated_at timestamptz not null default now()
 );
 
