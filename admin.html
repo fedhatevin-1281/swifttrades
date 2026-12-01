@@ -128,15 +128,21 @@ tr:last-child td{border-bottom:none}
   <div class="login-box">
     <div class="logo-icon">S</div>
     <h1>Swift Trades Admin</h1>
-    <p>We'll email a secure sign-in link to your authorized admin address.</p>
+    <p>Sign in with your admin password, or use a verified email link to set or reset one.</p>
     <div class="login-error" id="loginError"></div>
-    <form id="loginForm" onsubmit="handleLogin(event)">
+    <form id="loginForm" onsubmit="handlePasswordLogin(event)">
       <div class="field">
         <label>Admin Email</label>
         <input class="input" id="loginEmail" type="email" placeholder="you@example.com" required autocomplete="email" autofocus>
       </div>
-      <button type="submit" class="btn btn-green" id="loginBtn" style="width:100%;justify-content:center;margin-top:8px">Send Sign-in Link</button>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <input class="input" id="loginPassword" type="password" placeholder="Admin password" autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-green" id="loginBtn" style="width:100%;justify-content:center;margin-top:8px">Sign In</button>
     </form>
+    <button type="button" class="btn" id="magicLinkBtn" onclick="handleLogin()" style="width:100%;justify-content:center;margin-top:10px">Email me a secure sign-in link</button>
+    <p style="font-size:11px;margin:12px 0 0">First-time admins can set a password after verifying their email.</p>
   </div>
 </div>
 
@@ -152,6 +158,7 @@ tr:last-child td{border-bottom:none}
   </div>
   <div class="header-right">
     <span class="admin-email" id="adminEmailDisplay"></span>
+    <button class="btn btn-sm" onclick="toggleAdminPasswordPanel()">Set / Change Password</button>
     <span class="db-pill" id="dbStatusPill" title="Database connection status"><span class="db-dot" id="dbStatusDot"></span> <span id="dbStatusText">Connecting...</span></span>
     <a href="/index.html" class="btn btn-sm">Trading Site</a>
     <a href="/simuted/" class="btn btn-sm btn-blue">Open /simuted</a>
@@ -161,6 +168,30 @@ tr:last-child td{border-bottom:none}
 </header>
 
 <main class="container">
+  <section class="card" id="adminPasswordPanel" style="display:none;max-width:680px;margin:0 auto 16px">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Admin Password</div>
+        <div class="card-sub">Set a personal password for future sign-ins. Supabase stores and verifies it securely.</div>
+      </div>
+      <button type="button" class="btn btn-sm" onclick="toggleAdminPasswordPanel(false)">Close</button>
+    </div>
+    <div class="login-error" id="adminPasswordMessage"></div>
+    <form id="adminPasswordForm" onsubmit="handleAdminPasswordSet(event)">
+      <div class="form-grid">
+        <div class="field">
+          <label for="newAdminPassword">New password</label>
+          <input class="input" id="newAdminPassword" type="password" required minlength="8" maxlength="128" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="confirmAdminPassword">Confirm password</label>
+          <input class="input" id="confirmAdminPassword" type="password" required minlength="8" maxlength="128" autocomplete="new-password">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-green" id="saveAdminPasswordBtn">Set Password</button>
+    </form>
+  </section>
+
   <!-- Loading overlay shown while fetching data -->
   <div id="loadingOverlay" class="loading-overlay">
     <div class="spinner"></div>
@@ -394,8 +425,8 @@ function getAdminSession() {
   try { return JSON.parse(sessionStorage.getItem(ADMIN_SESSION_KEY)); } catch { return null; }
 }
 
-function setAdminSession(admin, accessToken) {
-  sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ ...admin, accessToken }));
+function setAdminSession(admin, accessToken, loginMethod = 'magic-link') {
+  sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ ...admin, accessToken, loginMethod }));
 }
 
 function clearAdminSession() {
@@ -409,11 +440,42 @@ function showLoginMessage(message, isError = true) {
   el.style.display = 'block';
 }
 
-async function handleLogin(e) {
+async function handlePasswordLogin(e) {
   e.preventDefault();
   const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const password = document.getElementById('loginPassword').value;
   const errEl = document.getElementById('loginError');
   const btn = document.getElementById('loginBtn');
+  errEl.style.display = 'none';
+  errEl.classList.remove('success');
+  btn.textContent = 'Signing in...';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('/api/admin-auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'password_sign_in', email, password })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.error || 'Could not sign in');
+    }
+    document.getElementById('loginPassword').value = '';
+    setAdminSession(data.admin, data.accessToken, 'password');
+    showDashboard(data.admin);
+  } catch (err) {
+    showLoginMessage(err.message || 'Could not sign in. Please try again.');
+  } finally {
+    btn.textContent = 'Sign In';
+    btn.disabled = false;
+  }
+}
+
+async function handleLogin() {
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const errEl = document.getElementById('loginError');
+  const btn = document.getElementById('magicLinkBtn');
   errEl.style.display = 'none';
   errEl.classList.remove('success');
   btn.textContent = 'Sending link...';
@@ -430,11 +492,10 @@ async function handleLogin(e) {
       throw new Error(data.error || 'Could not send sign-in link');
     }
     showLoginMessage(data.message || 'Check your email for a secure sign-in link.', false);
-    btn.textContent = 'Send Sign-in Link';
-    btn.disabled = false;
   } catch (err) {
     showLoginMessage(err.message || 'Could not send a sign-in link. Please try again.');
-    btn.textContent = 'Send Sign-in Link';
+  } finally {
+    btn.textContent = 'Email me a secure sign-in link';
     btn.disabled = false;
   }
 }
@@ -444,13 +505,80 @@ function adminLogout() {
   document.getElementById('adminDashboard').style.display = 'none';
   document.getElementById('loginScreen').style.display = 'flex';
   document.getElementById('loginEmail').value = '';
+  document.getElementById('loginPassword').value = '';
+  document.getElementById('adminPasswordForm').reset();
+  document.getElementById('adminPasswordPanel').style.display = 'none';
 }
 
-function showDashboard(admin) {
+function showDashboard(admin, showPasswordPanel = false) {
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('adminDashboard').style.display = 'block';
   document.getElementById('adminEmailDisplay').textContent = admin.email;
+  toggleAdminPasswordPanel(showPasswordPanel);
   loadDashboardData();
+}
+
+function toggleAdminPasswordPanel(forceOpen) {
+  const panel = document.getElementById('adminPasswordPanel');
+  const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : panel.style.display === 'none';
+  panel.style.display = shouldOpen ? 'block' : 'none';
+  if (shouldOpen) document.getElementById('newAdminPassword').focus();
+}
+
+async function handleAdminPasswordSet(e) {
+  e.preventDefault();
+  const session = getAdminSession();
+  const password = document.getElementById('newAdminPassword').value;
+  const confirmPassword = document.getElementById('confirmAdminPassword').value;
+  const button = document.getElementById('saveAdminPasswordBtn');
+  const message = document.getElementById('adminPasswordMessage');
+  message.style.display = 'none';
+
+  if (password.length < 8 || password.length > 128) {
+    message.textContent = 'Password must be 8-128 characters.';
+    message.classList.remove('success');
+    message.style.display = 'block';
+    return;
+  }
+  if (password !== confirmPassword) {
+    message.textContent = 'Passwords do not match.';
+    message.classList.remove('success');
+    message.style.display = 'block';
+    return;
+  }
+  if (!session || !session.accessToken) {
+    adminLogout();
+    showLoginMessage('Your admin session expired. Sign in again.');
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'Saving...';
+  try {
+    const res = await fetch('/api/admin-auth', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${session.accessToken}`
+      },
+      body: JSON.stringify({ action: 'set_password', password })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.error || 'Could not set your password.');
+    }
+    setAdminSession(session, session.accessToken, 'password');
+    document.getElementById('adminPasswordForm').reset();
+    toggleAdminPasswordPanel(false);
+    toast(data.message || 'Admin password set.');
+  } catch (err) {
+    message.textContent = err.message || 'Could not set your password.';
+    message.classList.remove('success');
+    message.style.display = 'block';
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Set Password';
+  }
 }
 
 async function completeMagicLinkLogin() {
@@ -476,8 +604,8 @@ async function completeMagicLinkLogin() {
     if (!res.ok || !data.success) {
       throw new Error(data.error || 'The sign-in link is invalid or expired.');
     }
-    setAdminSession(data.admin, accessToken);
-    showDashboard(data.admin);
+    setAdminSession(data.admin, accessToken, 'magic-link');
+    showDashboard(data.admin, true);
   } catch (err) {
     showLoginMessage(err.message || 'Could not verify the sign-in link.');
   }
@@ -502,8 +630,9 @@ async function restoreAdminSession() {
       showLoginMessage('Your admin session expired. Request a new sign-in link.');
       return;
     }
-    setAdminSession(data.admin, existing.accessToken);
-    showDashboard(data.admin);
+    const loginMethod = existing.loginMethod || 'magic-link';
+    setAdminSession(data.admin, existing.accessToken, loginMethod);
+    showDashboard(data.admin, loginMethod === 'magic-link');
   } catch (err) {
     showLoginMessage(err.message || 'Could not verify your admin session.');
   }

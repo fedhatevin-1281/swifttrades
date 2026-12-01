@@ -15,6 +15,82 @@ function publicAdmin(admin) {
   };
 }
 
+function validEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+async function passwordSignIn(email, password, res) {
+  if (!validEmail(email) || typeof password !== 'string' || password.length < 8 || password.length > 128) {
+    return res.status(401).json({ success: false, error: 'Invalid email or password.' });
+  }
+
+  const authRes = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+    method: 'POST',
+    headers: {
+      apikey: SUPABASE_AUTH_KEY,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ email, password })
+  });
+  if (!authRes.ok) {
+    if (authRes.status >= 500) {
+      console.error('Supabase password sign-in failed:', authRes.status);
+    }
+    return res.status(401).json({ success: false, error: 'Invalid email or password.' });
+  }
+
+  const authData = await authRes.json();
+  if (!authData.access_token) {
+    return res.status(502).json({ success: false, error: 'Could not complete admin sign-in.' });
+  }
+
+  const authorization = `Bearer ${authData.access_token}`;
+  const admin = await getAdminFromRequest({ headers: { authorization } });
+  if (!admin) {
+    return res.status(403).json({ success: false, error: 'This account is not authorized for admin access.' });
+  }
+
+  return res.status(200).json({
+    success: true,
+    admin: publicAdmin(admin),
+    accessToken: authData.access_token
+  });
+}
+
+async function setAdminPassword(req, body, res) {
+  const authorization = req.headers && req.headers.authorization;
+  const match = typeof authorization === 'string' && authorization.match(/^Bearer\s+(\S+)$/i);
+  if (!match) {
+    return res.status(401).json({ success: false, error: 'A verified admin sign-in is required.' });
+  }
+
+  const admin = await getAdminFromRequest(req);
+  if (!admin) {
+    return res.status(401).json({ success: false, error: 'A verified admin sign-in is required.' });
+  }
+
+  const password = body.password;
+  if (typeof password !== 'string' || password.length < 8 || password.length > 128) {
+    return res.status(400).json({ success: false, error: 'Password must be 8-128 characters.' });
+  }
+
+  const updateRes = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+    method: 'PUT',
+    headers: {
+      apikey: SUPABASE_AUTH_KEY,
+      Authorization: `Bearer ${match[1]}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ password })
+  });
+  if (!updateRes.ok) {
+    console.error('Supabase failed to set admin password:', updateRes.status);
+    return res.status(502).json({ success: false, error: 'Could not set the password. Try again or request a new email link.' });
+  }
+
+  return res.status(200).json({ success: true, message: 'Admin password set. You can use it for future sign-ins.' });
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
@@ -24,6 +100,16 @@ module.exports = async function handler(req, res) {
   }
 
   try {
+    const body = req.body || {};
+    const action = body.action;
+    if (action === 'password_sign_in') {
+      const email = String(body.email || '').trim().toLowerCase();
+      return await passwordSignIn(email, body.password, res);
+    }
+    if (action === 'set_password') {
+      return await setAdminPassword(req, body, res);
+    }
+
     const authorization = req.headers && req.headers.authorization;
     if (typeof authorization === 'string' && /^Bearer\s+\S+$/i.test(authorization)) {
       const admin = await getAdminFromRequest(req);
@@ -33,9 +119,9 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ success: true, admin: publicAdmin(admin) });
     }
 
-    const email = String((req.body && req.body.email) || '').trim().toLowerCase();
-    if (!email) {
-      return res.status(400).json({ success: false, error: 'Email is required' });
+    const email = String(body.email || '').trim().toLowerCase();
+    if (!validEmail(email)) {
+      return res.status(400).json({ success: false, error: 'Enter a valid email address.' });
     }
     if (!SUPABASE_URL || !SUPABASE_AUTH_KEY) {
       return res.status(503).json({ success: false, error: 'Email authentication is not configured' });
