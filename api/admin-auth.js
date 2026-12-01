@@ -6,25 +6,19 @@ module.exports = async function handler(req, res) {
   }
 
   try {
+    console.log('=== ADMIN AUTH REQUEST ===');
+    
     const body = req.body || {};
     const email = (body.email || '').trim().toLowerCase();
-    const password = body.password || '';
     
-    // Get admin password from environment
-    const adminPassword = process.env.ADMIN_PASSWORD || '';
+    console.log('Extracted email:', email);
     
     if (!email) {
+      console.log('ERROR: Email is required');
       return res.status(400).json({ success: false, error: 'Email is required' });
     }
-    
-    if (!password) {
-      return res.status(400).json({ success: false, error: 'Password is required' });
-    }
 
-    // Verify password
-    if (password !== adminPassword) {
-      return res.status(403).json({ success: false, error: 'Invalid password' });
-    }
+    console.log('Checking if email is authorized...');
 
     // Check if the email exists in the admin_users table and is active
     const rows = await sbFetch(
@@ -32,10 +26,12 @@ module.exports = async function handler(req, res) {
     );
 
     if (!Array.isArray(rows) || rows.length === 0) {
+      console.log('ERROR: Email not in admin_users table or not active');
       return res.status(403).json({ success: false, error: 'Access denied. This email is not authorized for admin access.' });
     }
 
     const admin = rows[0];
+    console.log('✓ Admin user found:', admin.email);
     return res.status(200).json({
       success: true,
       admin: {
@@ -45,6 +41,8 @@ module.exports = async function handler(req, res) {
       }
     });
   } catch (err) {
+    console.error('ERROR:', err.message);
+    console.error('Stack:', err.stack);
     return res.status(500).json({ success: false, error: err.message });
   }
 };

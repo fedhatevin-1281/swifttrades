@@ -53,9 +53,16 @@ function readBody(req) {
     const chunks = [];
     req.on('data', c => chunks.push(c));
     req.on('end', () => {
-      const raw = Buffer.concat(chunks).toString('utf8');
+      const raw = Buffer.concat(chunks).toString('utf8').trim();
       if (!raw) return resolve({});
-      try { resolve(JSON.parse(raw)); } catch { resolve({ raw }); }
+      try { 
+        resolve(JSON.parse(raw)); 
+      } catch (e) { 
+        // Try to parse if it's just a raw object
+        console.warn('JSON parse error:', e.message);
+        console.warn('Raw data:', raw);
+        resolve({ raw }); 
+      }
     });
   });
 }

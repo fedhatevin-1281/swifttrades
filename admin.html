@@ -134,10 +134,6 @@ tr:last-child td{border-bottom:none}
         <label>Admin Email</label>
         <input class="input" id="loginEmail" type="email" placeholder="you@example.com" required autocomplete="email" autofocus>
       </div>
-      <div class="field">
-        <label>Password</label>
-        <input class="input" id="loginPassword" type="password" placeholder="Enter admin password" required autocomplete="current-password">
-      </div>
       <button type="submit" class="btn btn-green" id="loginBtn" style="width:100%;justify-content:center;margin-top:8px">Sign In</button>
     </form>
   </div>
@@ -408,7 +404,6 @@ function clearAdminSession() {
 async function handleLogin(e) {
   e.preventDefault();
   const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-  const password = document.getElementById('loginPassword').value;
   const errEl = document.getElementById('loginError');
   const btn = document.getElementById('loginBtn');
   errEl.style.display = 'none';
@@ -419,7 +414,7 @@ async function handleLogin(e) {
     const res = await fetch('/api/admin-auth', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password })
+      body: JSON.stringify({ email })
     });
     const data = await res.json();
     if (!res.ok || !data.success) {
@@ -444,7 +439,6 @@ function adminLogout() {
   document.getElementById('adminDashboard').style.display = 'none';
   document.getElementById('loginScreen').style.display = 'flex';
   document.getElementById('loginEmail').value = '';
-  document.getElementById('loginPassword').value = '';
 }
 
 function showDashboard(admin) {
