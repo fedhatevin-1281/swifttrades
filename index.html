@@ -3250,6 +3250,51 @@
     let currentCheckoutTab = 'mpesa';
     let _ppRef = null;
     let _ppPollInterval = null;
+    let _pendingDeposits = {}; // Track pending deposits for status updates
+
+    // Check pending deposits periodically in the background
+    setInterval(() => {
+      // Update header indicator
+      const headerIcon = document.getElementById('headerBalIcon');
+      if (headerIcon && Object.keys(_pendingDeposits).length > 0) {
+        headerIcon.textContent = '⏳';
+        headerIcon.title = `${Object.keys(_pendingDeposits).length} deposit(s) pending`;
+      } else if (headerIcon) {
+        headerIcon.textContent = 'K';
+        headerIcon.title = 'Balance (Click to deposit)';
+      }
+      
+      Object.entries(_pendingDeposits).forEach(async ([ref, data]) => {
+        try {
+          const chkRes = await fetch(`/api/deposits?reference=${encodeURIComponent(ref)}&_t=${Date.now()}`);
+          const chkData = await chkRes.json();
+          
+          if (chkData && chkData.success) {
+            if (chkData.status === 'completed') {
+              delete _pendingDeposits[ref];
+              showToast('Deposit Confirmed! 🎉', {
+                sub: `${data.amount} USD received. Balance updated.`,
+                kind: 'success'
+              });
+              // Refresh balance
+              if (typeof syncUserBalance === 'function') {
+                try { await syncUserBalance(); } catch (e) { }
+              }
+              updateHUD();
+            } else if (chkData.status === 'failed') {
+              delete _pendingDeposits[ref];
+              showToast('Deposit Failed', {
+                sub: data.note || 'Payment was declined or cancelled.',
+                kind: 'warn'
+              });
+            }
+          }
+        } catch (e) {
+          // Silent catch - background check
+        }
+      });
+    }, 5000); // Check every 5 seconds
+
 
     // Audio FX synthesizer using Web Audio API
     let audioCtx = null;
@@ -5008,6 +5053,14 @@
         const data = await res.json();
         if (data.success) {
           const depRef = data.reference;
+          
+          // Track this deposit for background monitoring
+          _pendingDeposits[depRef] = {
+            amount: selectedAmount,
+            phone: phone,
+            initiated: Date.now()
+          };
+          
           let pollCount = 0;
           const maxPolls = 36; // 36 * 2.5s = 90s total
 
@@ -5031,6 +5084,9 @@
               if (chkData && chkData.success && (chkData.status === 'completed' || chkData.status === 'success' || chkData.status === 'successful')) {
                 clearInterval(_ppPollInterval);
                 _ppPollInterval = null;
+                
+                // Remove from pending deposits
+                delete _pendingDeposits[depRef];
 
                 // Automatically switch wallet view to Real mode so player sees deposited funds
                 isDemoMode = false;
@@ -5070,6 +5126,10 @@
               } else if (chkData && (chkData.status === 'failed' || chkData.status === 'cancelled' || chkData.status === 'declined' || chkData.status === 'expired')) {
                 clearInterval(_ppPollInterval);
                 _ppPollInterval = null;
+                
+                // Remove from pending deposits
+                delete _pendingDeposits[depRef];
+                
                 const isCancelled = chkData.status === 'cancelled';
                 const failReason = chkData.message || (isCancelled ? 'STK Prompt was cancelled on handset.' : 'M-Pesa payment declined or incorrect PIN entered.');
                 status.innerHTML = `<span style="color:var(--red)">✕ ${failReason}</span>`;
