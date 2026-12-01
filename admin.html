@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Swift Trades — Admin Portal</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%2300c853' width='100' height='100'/><text x='50' y='70' font-size='80' font-weight='bold' fill='white' text-anchor='middle'>S</text></svg>" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=Dancing+Script:wght@700&amp;display=swap" rel="stylesheet">
 <style>
 :root{
@@ -126,12 +127,16 @@ tr:last-child td{border-bottom:none}
   <div class="login-box">
     <div class="logo-icon">S</div>
     <h1>Swift Trades Admin</h1>
-    <p>Enter your authorized admin email to access the portal</p>
+    <p>Enter your authorized admin email and password</p>
     <div class="login-error" id="loginError"></div>
     <form id="loginForm" onsubmit="handleLogin(event)">
       <div class="field">
         <label>Admin Email</label>
         <input class="input" id="loginEmail" type="email" placeholder="you@example.com" required autocomplete="email" autofocus>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input class="input" id="loginPassword" type="password" placeholder="Enter admin password" required autocomplete="current-password">
       </div>
       <button type="submit" class="btn btn-green" id="loginBtn" style="width:100%;justify-content:center;margin-top:8px">Sign In</button>
     </form>
@@ -403,6 +408,7 @@ function clearAdminSession() {
 async function handleLogin(e) {
   e.preventDefault();
   const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const password = document.getElementById('loginPassword').value;
   const errEl = document.getElementById('loginError');
   const btn = document.getElementById('loginBtn');
   errEl.style.display = 'none';
@@ -413,7 +419,7 @@ async function handleLogin(e) {
     const res = await fetch('/api/admin-auth', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email })
+      body: JSON.stringify({ email, password })
     });
     const data = await res.json();
     if (!res.ok || !data.success) {
@@ -438,6 +444,7 @@ function adminLogout() {
   document.getElementById('adminDashboard').style.display = 'none';
   document.getElementById('loginScreen').style.display = 'flex';
   document.getElementById('loginEmail').value = '';
+  document.getElementById('loginPassword').value = '';
 }
 
 function showDashboard(admin) {

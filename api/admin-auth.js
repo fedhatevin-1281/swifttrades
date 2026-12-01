@@ -8,8 +8,22 @@ module.exports = async function handler(req, res) {
   try {
     const body = req.body || {};
     const email = (body.email || '').trim().toLowerCase();
+    const password = body.password || '';
+    
+    // Get admin password from environment
+    const adminPassword = process.env.ADMIN_PASSWORD || '';
+    
     if (!email) {
       return res.status(400).json({ success: false, error: 'Email is required' });
+    }
+    
+    if (!password) {
+      return res.status(400).json({ success: false, error: 'Password is required' });
+    }
+
+    // Verify password
+    if (password !== adminPassword) {
+      return res.status(403).json({ success: false, error: 'Invalid password' });
     }
 
     // Check if the email exists in the admin_users table and is active
