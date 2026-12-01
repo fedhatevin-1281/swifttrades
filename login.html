@@ -65,6 +65,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
 .btn-green:disabled{opacity:.5;cursor:not-allowed}
 
 .error-msg{background:var(--red-bg);color:var(--red);border:1px solid rgba(255,23,68,.3);border-radius:8px;padding:10px 14px;font-size:12px;font-weight:600;margin-bottom:16px;display:none;line-height:1.5}
+.success-msg{background:var(--green-bg);color:var(--green);border:1px solid rgba(0,200,83,.3);border-radius:8px;padding:10px 14px;font-size:12px;font-weight:600;margin:16px 0;display:none;line-height:1.5}
 
 .divider{display:flex;align-items:center;gap:12px;margin:24px 0;color:var(--text-muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}
 .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
@@ -109,12 +110,12 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
 
       <form id="loginForm" onsubmit="handleLogin(event)">
         <div class="field">
-          <label>Username</label>
-          <input class="input" type="text" id="username" placeholder="Your username" required autofocus autocomplete="username">
+          <label>Username or Email</label>
+          <input class="input" type="text" id="username" placeholder="Your username or email" required autofocus autocomplete="username">
         </div>
         <div class="field">
-          <label>Phone Number</label>
-          <input class="input" type="tel" id="phone" placeholder="e.g. 254712345678" autocomplete="tel">
+          <label>Password</label>
+          <input class="input" type="password" id="password" placeholder="Your password" required minlength="8" maxlength="128" autocomplete="current-password">
         </div>
         <button type="submit" class="btn btn-green" id="loginBtn">
           <span id="loginText">Sign In</span>
@@ -125,6 +126,20 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
       <div class="bottom-link">
         Don't have an account? <a href="register.html">Sign up for free</a>
       </div>
+
+      <div class="divider">or</div>
+
+      <div class="bottom-link" style="margin-top:0">
+        <a href="#password-setup" onclick="togglePasswordSetup(event)">Existing account? Set a password by email</a>
+      </div>
+      <form id="passwordSetupForm" onsubmit="requestPasswordSetup(event)" style="display:none;margin-top:16px">
+        <div class="field">
+          <label for="setupEmail">Email on your account</label>
+          <input class="input" type="email" id="setupEmail" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <button type="submit" class="btn btn-green" id="setupBtn">Send secure setup link</button>
+      </form>
+      <div class="success-msg" id="setupMsg" role="status"></div>
 
       <div class="divider">or</div>
 
@@ -172,11 +187,11 @@ async function handleLogin(e) {
   const spinnerEl = document.getElementById('loginSpinner');
   errorEl.style.display = 'none';
 
-  const username = document.getElementById('username').value.trim();
-  const phone = document.getElementById('phone').value.trim();
+  const identifier = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value;
 
-  if (!username) {
-    errorEl.textContent = 'Please enter your username';
+  if (!identifier || !password) {
+    errorEl.textContent = 'Enter your username or email and password.';
     errorEl.style.display = 'block';
     return;
   }
@@ -187,13 +202,15 @@ async function handleLogin(e) {
   btn.disabled = true;
 
   try {
-    const params = new URLSearchParams({ username });
-    if (phone) params.set('phone', phone);
-    const res = await fetch('/api/auth?' + params.toString());
+    const res = await fetch('/api/auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'login', identifier, password })
+    });
     const data = await res.json();
 
     if (!res.ok || !data.success) {
-      throw new Error(data.error || 'Login failed. Please check your username.');
+      throw new Error(data.error || 'Login failed. Check your username/email and password.');
     }
 
     // Save user session
@@ -211,6 +228,44 @@ async function handleLogin(e) {
     textEl.textContent = 'Sign In';
     spinnerEl.style.display = 'none';
     btn.disabled = false;
+  }
+}
+
+function togglePasswordSetup(event) {
+  event.preventDefault();
+  const form = document.getElementById('passwordSetupForm');
+  form.style.display = form.style.display === 'none' ? 'block' : 'none';
+  document.getElementById('setupMsg').style.display = 'none';
+  if (form.style.display === 'block') document.getElementById('setupEmail').focus();
+}
+
+async function requestPasswordSetup(event) {
+  event.preventDefault();
+  const button = document.getElementById('setupBtn');
+  const message = document.getElementById('setupMsg');
+  button.disabled = true;
+  button.textContent = 'Sending...';
+  message.style.display = 'none';
+  try {
+    const res = await fetch('/api/auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'request_password_setup',
+        email: document.getElementById('setupEmail').value.trim()
+      })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) throw new Error(data.error || 'Could not send the setup link.');
+    message.textContent = data.message;
+    message.style.display = 'block';
+  } catch (err) {
+    const errorEl = document.getElementById('errorMsg');
+    errorEl.textContent = err.message;
+    errorEl.style.display = 'block';
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Send secure setup link';
   }
 }
 </script>

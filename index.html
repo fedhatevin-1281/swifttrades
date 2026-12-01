@@ -710,6 +710,74 @@
       overflow: auto
     }
 
+    .desktop-sidebar {
+      display: flex;
+      flex: 0 0 216px;
+      flex-direction: column;
+      gap: 5px;
+      padding: 18px 12px;
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border);
+    }
+
+    .desktop-sidebar-label {
+      padding: 10px 10px 5px;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .desktop-sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      padding: 10px 11px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .18s, color .18s, border-color .18s;
+    }
+
+    .desktop-sidebar-link svg {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 17px;
+      color: var(--text-muted);
+    }
+
+    .desktop-sidebar-link:hover,
+    .desktop-sidebar-link:focus-visible {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .desktop-sidebar-link.active {
+      border-color: rgba(0, 200, 83, .2);
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .desktop-sidebar-link.active svg {
+      color: var(--green);
+    }
+
+    .desktop-sidebar-divider {
+      height: 1px;
+      margin: 8px 4px;
+      background: var(--border);
+    }
+
     @supports (height:100svh) {
       .main-layout {
         height: calc(100svh - 52px)
@@ -2248,6 +2316,10 @@
     }
 
     @media(max-width:900px) {
+      .desktop-sidebar {
+        display: none
+      }
+
       .inst-stats {
         display: none
       }
@@ -2754,6 +2826,44 @@
 
   <!-- MAIN LAYOUT -->
   <div class="main-layout" bis_skin_checked="1">
+    <aside class="desktop-sidebar" aria-label="Desktop navigation">
+      <div class="desktop-sidebar-label">Trading</div>
+      <a href="index.html" class="desktop-sidebar-link active" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19V5m0 14h16M8 16v-6m4 6V7m4 9v-5"></path>
+        </svg>
+        <span>Trade</span>
+      </a>
+      <button class="desktop-sidebar-link" type="button" onclick="openDeposit()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14m7-7H5"></path>
+        </svg>
+        <span>Deposit</span>
+      </button>
+      <button class="desktop-sidebar-link" type="button" onclick="openWithdraw()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v16m-7-7 7 7 7-7"></path>
+        </svg>
+        <span>Withdraw</span>
+      </button>
+
+      <div class="desktop-sidebar-divider"></div>
+      <div class="desktop-sidebar-label">Account</div>
+      <a href="transactions.html" class="desktop-sidebar-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7v5l3 2"></path>
+        </svg>
+        <span>History</span>
+      </a>
+      <a href="profile.html" class="desktop-sidebar-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M5 21a7 7 0 0 1 14 0"></path>
+        </svg>
+        <span>Profile</span>
+      </a>
+    </aside>
     <!-- TRADE CENTER -->
     <div class="trade-center" bis_skin_checked="1">
       <div class="instrument-bar" bis_skin_checked="1">

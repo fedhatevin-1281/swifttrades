@@ -301,13 +301,29 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
 
           <div style="display:flex;flex-direction:column;gap:14px">
             <div style="padding:14px;background:var(--bg-card);border-radius:8px;border:1px solid var(--border)">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-                <div>
-                  <div style="font-weight:600;font-size:13px;margin-bottom:2px">Account Password</div>
-                  <div style="font-size:11px;color:var(--text-muted)">Password protection for your account</div>
-                </div>
-                <button class="btn-sm" onclick="alert('Contact support to change your password')">Change</button>
+              <div style="font-weight:600;font-size:13px;margin-bottom:4px">Account Password</div>
+              <div style="font-size:11px;color:var(--text-muted);line-height:1.5;margin-bottom:14px">
+                Set or reset your password using a secure sign-in link sent to the email address already saved on your account.
               </div>
+              <div class="msg" id="securityMsg" role="status"></div>
+              <form id="requestPasswordLinkForm" onsubmit="requestProfilePasswordSetup(event)">
+                <div class="field">
+                  <label for="profileSetupEmail">Account email</label>
+                  <input class="input" type="email" id="profileSetupEmail" required autocomplete="email">
+                </div>
+                <button type="submit" class="btn btn-secondary" id="requestPasswordLinkBtn">Email me a secure setup link</button>
+              </form>
+              <form id="setPasswordForm" onsubmit="setProfilePassword(event)" style="display:none">
+                <div class="field">
+                  <label for="newPassword">New password</label>
+                  <input class="input" type="password" id="newPassword" required minlength="8" maxlength="128" autocomplete="new-password">
+                </div>
+                <div class="field">
+                  <label for="confirmNewPassword">Confirm new password</label>
+                  <input class="input" type="password" id="confirmNewPassword" required minlength="8" maxlength="128" autocomplete="new-password">
+                </div>
+                <button type="submit" class="btn btn-green" id="setPasswordBtn">Set password</button>
+              </form>
             </div>
 
             <div style="padding:14px;background:var(--bg-card);border-radius:8px;border:1px solid var(--border)">
@@ -359,6 +375,9 @@ function toggleTheme(){
 // Redirect if not logged in
 function ensureLoggedIn(){
   const user=JSON.parse(localStorage.getItem('swifttradesUser')||'null');
+  if((!user||(typeof user==='object'&&Object.keys(user).length===0))&&hasPasswordSetupCallback){
+    return {username:'Account setup'};
+  }
   if(!user||(typeof user==='object'&&Object.keys(user).length===0)){
     window.location.href='/login.html';
   }
@@ -367,12 +386,30 @@ function ensureLoggedIn(){
 
 // Load user data
 const USD_KES_RATE = 130;
+let passwordSetupAccessToken = '';
+const authCallbackParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+const authQueryParams = new URLSearchParams(window.location.search);
+passwordSetupAccessToken = authCallbackParams.get('access_token') || authQueryParams.get('access_token') || '';
+const authCallbackError = authCallbackParams.get('error_description') ||
+  authCallbackParams.get('error') ||
+  authQueryParams.get('error_description') ||
+  authQueryParams.get('error');
+const hasPasswordSetupCallback = Boolean(passwordSetupAccessToken || authCallbackError);
+if (hasPasswordSetupCallback) {
+  history.replaceState(null, document.title, window.location.pathname);
+}
+if (passwordSetupAccessToken) {
+  document.getElementById('requestPasswordLinkForm').style.display = 'none';
+  document.getElementById('setPasswordForm').style.display = 'block';
+}
+
 function formatUSDFromKES(amount){
   return '$ '+(Number(amount||0)/USD_KES_RATE).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 }
 
 function loadUserData(){
   const user=ensureLoggedIn();
+  document.getElementById('profileSetupEmail').value=user.email||'';
   const realBal=parseFloat(localStorage.getItem('swifttradesRealBalance')||'0');
   const demoBal=parseFloat(localStorage.getItem('swifttradesDemoBalance')||'10000');
 
@@ -395,6 +432,82 @@ function loadUserData(){
       const date=new Date(user.created_at);
       document.getElementById('memberSince').textContent=date.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});
     }catch(e){}
+  }
+}
+
+async function requestProfilePasswordSetup(e){
+  e.preventDefault();
+  const btn=document.getElementById('requestPasswordLinkBtn');
+  const msg=document.getElementById('securityMsg');
+  btn.disabled=true;
+  btn.textContent='Sending...';
+  msg.style.display='none';
+  try{
+    const res=await fetch('/api/auth',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        action:'request_password_setup',
+        email:document.getElementById('profileSetupEmail').value.trim()
+      })
+    });
+    const data=await res.json();
+    if(!res.ok||!data.success) throw new Error(data.error||'Could not send the setup link.');
+    showMsg(msg,data.message,'success');
+  }catch(err){
+    showMsg(msg,err.message,'error');
+  }finally{
+    btn.disabled=false;
+    btn.textContent='Email me a secure setup link';
+  }
+}
+
+async function setProfilePassword(e){
+  e.preventDefault();
+  const password=document.getElementById('newPassword').value;
+  const confirmPassword=document.getElementById('confirmNewPassword').value;
+  const btn=document.getElementById('setPasswordBtn');
+  const msg=document.getElementById('securityMsg');
+  msg.style.display='none';
+  if(password.length<8||password.length>128){
+    showMsg(msg,'Password must be 8-128 characters.','error');
+    return;
+  }
+  if(password!==confirmPassword){
+    showMsg(msg,'Passwords do not match.','error');
+    return;
+  }
+  if(!passwordSetupAccessToken){
+    showMsg(msg,'Open the secure email link before setting your password.','error');
+    return;
+  }
+  btn.disabled=true;
+  btn.textContent='Saving...';
+  try{
+    const res=await fetch('/api/auth',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'Authorization':'Bearer '+passwordSetupAccessToken
+      },
+      body:JSON.stringify({action:'set_password',password})
+    });
+    const data=await res.json();
+    if(!res.ok||!data.success) throw new Error(data.error||'Could not set your password.');
+    passwordSetupAccessToken='';
+    document.getElementById('setPasswordForm').style.display='none';
+    document.getElementById('requestPasswordLinkForm').style.display='block';
+    document.getElementById('newPassword').value='';
+    document.getElementById('confirmNewPassword').value='';
+    showMsg(msg,data.message,'success');
+    if(!JSON.parse(localStorage.getItem('swifttradesUser')||'null')){
+      setTimeout(()=>window.location.replace('/login.html'),1500);
+    }
+  }catch(err){
+    showMsg(msg,err.message,'error');
+  }finally{
+    btn.disabled=false;
+    btn.textContent='Set password';
   }
 }
 
@@ -483,6 +596,13 @@ function navigateTo(url){
 
 // Initialize
 loadUserData();
+if(authCallbackError){
+  showMsg(document.getElementById('securityMsg'),'The secure sign-in link is invalid or has expired. Request a new one.','error');
+  switchTab({target:document.querySelector('[data-tab="security"]')},'security');
+}
+if(passwordSetupAccessToken){
+  switchTab({target:document.querySelector('[data-tab="security"]')},'security');
+}
 </script>
 </body>
 </html>

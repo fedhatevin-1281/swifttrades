@@ -130,6 +130,14 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
 .btn-red{background:var(--red);color:#fff}
 
 .main-layout{display:flex;height:calc(100vh - 52px);min-height:500px;overflow:auto}
+.desktop-sidebar{display:flex;flex:0 0 216px;flex-direction:column;gap:5px;padding:18px 12px;background:var(--bg-secondary);border-right:1px solid var(--border)}
+.desktop-sidebar-label{padding:10px 10px 5px;color:var(--text-muted);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.desktop-sidebar-link{display:flex;align-items:center;gap:11px;width:100%;padding:10px 11px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--text-secondary);font-family:inherit;font-size:12px;font-weight:600;text-align:left;text-decoration:none;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.desktop-sidebar-link svg{width:17px;height:17px;flex:0 0 17px;color:var(--text-muted)}
+.desktop-sidebar-link:hover,.desktop-sidebar-link:focus-visible{background:var(--bg-card);color:var(--text-primary);outline:none}
+.desktop-sidebar-link.active{border-color:rgba(0,200,83,.2);background:var(--green-bg);color:var(--green)}
+.desktop-sidebar-link.active svg{color:var(--green)}
+.desktop-sidebar-divider{height:1px;margin:8px 4px;background:var(--border)}
 @supports (height:100svh){.main-layout{height:calc(100svh - 52px)}}
 
 .trade-center{flex:1;display:flex;flex-direction:column;min-width:0;overflow-y:auto}
@@ -391,6 +399,7 @@ body.demo-active .trade-btn-sell{background:linear-gradient(135deg,#7c3aed,#5b21
 .mobile-nav-item.active{color:var(--green)}
 .mobile-nav-item svg{width:20px;height:20px}
 @media(max-width:900px){
+  .desktop-sidebar{display:none}
   .inst-stats{display:none}
   .header-center{display:none}
 }
@@ -550,11 +559,11 @@ body.demo-active .trade-btn-sell{background:linear-gradient(135deg,#7c3aed,#5b21
         <span id="userNameNav">Flemzy11 ▾</span> ▾
       </button>
       <div class="user-menu-dropdown" id="userMenuDropdown" bis_skin_checked="1">
-        <a href="profile.html" class="user-menu-item">
+        <a href="../profile.html" class="user-menu-item">
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
           Profile &amp; Wallet
         </a>
-        <a href="transactions.html" class="user-menu-item">
+        <a href="../transactions.html" class="user-menu-item">
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
           Trade History
         </a>
@@ -578,6 +587,44 @@ body.demo-active .trade-btn-sell{background:linear-gradient(135deg,#7c3aed,#5b21
 
 <!-- MAIN LAYOUT -->
 <div class="main-layout" bis_skin_checked="1">
+  <aside class="desktop-sidebar" aria-label="Desktop navigation">
+    <div class="desktop-sidebar-label">Trading</div>
+    <a href="index.html" class="desktop-sidebar-link active" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19V5m0 14h16M8 16v-6m4 6V7m4 9v-5"></path>
+      </svg>
+      <span>Trade</span>
+    </a>
+    <button class="desktop-sidebar-link" type="button" onclick="openDeposit()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 5v14m7-7H5"></path>
+      </svg>
+      <span>Deposit</span>
+    </button>
+    <button class="desktop-sidebar-link" type="button" onclick="openWithdraw()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 4v16m-7-7 7 7 7-7"></path>
+      </svg>
+      <span>Withdraw</span>
+    </button>
+
+    <div class="desktop-sidebar-divider"></div>
+    <div class="desktop-sidebar-label">Account</div>
+    <a href="../transactions.html" class="desktop-sidebar-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 7v5l3 2"></path>
+      </svg>
+      <span>History</span>
+    </a>
+    <a href="../profile.html" class="desktop-sidebar-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M5 21a7 7 0 0 1 14 0"></path>
+      </svg>
+      <span>Profile</span>
+    </a>
+  </aside>
   <!-- TRADE CENTER -->
   <div class="trade-center" bis_skin_checked="1">
     <div class="instrument-bar" bis_skin_checked="1">
@@ -665,11 +712,11 @@ body.demo-active .trade-btn-sell{background:linear-gradient(135deg,#7c3aed,#5b21
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
       Deposit
     </div>
-    <a href="transactions.html" class="mobile-nav-item" style="text-decoration:none">
+    <a href="../transactions.html" class="mobile-nav-item" style="text-decoration:none">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
       History
     </a>
-    <a href="profile.html" class="mobile-nav-item" style="text-decoration:none">
+    <a href="../profile.html" class="mobile-nav-item" style="text-decoration:none">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
       Profile
     </a>

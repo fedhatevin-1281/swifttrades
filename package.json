@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
-    "test:webhook": "node test-webhook.js"
+    "test:webhook": "node test-webhook.js",
+    "test:password": "node --test tests/password.test.js"
   },
   "keywords": [
     "trading",

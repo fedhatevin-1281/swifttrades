@@ -1,11 +1,21 @@
-const { isConfigured, sbFetch, sbRpc } = require('../lib/supabase');
+const { isAdminConfigured, sbFetch, sbRpc } = require('../lib/supabase');
+const { getAdminFromRequest } = require('../lib/require-admin');
 
 module.exports = async function handler(req, res) {
-  if (!isConfigured()) {
-    return res.status(200).json({ connected: false, error: 'Supabase not configured' });
+  const authorization = req.headers && req.headers.authorization;
+  if (typeof authorization !== 'string' || !/^Bearer\s+\S+$/i.test(authorization)) {
+    return res.status(401).json({ success: false, error: 'Admin authentication required' });
+  }
+  if (!isAdminConfigured()) {
+    return res.status(503).json({ success: false, error: 'Supabase not configured' });
   }
 
   try {
+    const admin = await getAdminFromRequest(req);
+    if (!admin) {
+      return res.status(401).json({ success: false, error: 'A valid admin sign-in is required.' });
+    }
+
     if (req.method === 'GET') {
       const [users, ledger, audit] = await Promise.all([
         sbFetch('users?order=created_at.desc&limit=500'),

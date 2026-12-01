@@ -34,6 +34,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
 .login-box h1{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-bottom:6px}
 .login-box p{font-size:13px;color:var(--text-secondary);margin-bottom:24px}
 .login-error{background:var(--red-bg);color:var(--red);border:1px solid rgba(255,23,68,.3);border-radius:8px;padding:10px;font-size:12px;font-weight:600;margin-bottom:16px;display:none}
+.login-error.success{background:var(--green-bg);color:var(--green);border-color:rgba(0,200,83,.3)}
 
 /* Header */
 .header{height:56px;background:var(--bg-secondary);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:12px;position:sticky;top:0;z-index:50}
@@ -127,14 +128,14 @@ tr:last-child td{border-bottom:none}
   <div class="login-box">
     <div class="logo-icon">S</div>
     <h1>Swift Trades Admin</h1>
-    <p>Enter your authorized admin email and password</p>
+    <p>We'll email a secure sign-in link to your authorized admin address.</p>
     <div class="login-error" id="loginError"></div>
     <form id="loginForm" onsubmit="handleLogin(event)">
       <div class="field">
         <label>Admin Email</label>
         <input class="input" id="loginEmail" type="email" placeholder="you@example.com" required autocomplete="email" autofocus>
       </div>
-      <button type="submit" class="btn btn-green" id="loginBtn" style="width:100%;justify-content:center;margin-top:8px">Sign In</button>
+      <button type="submit" class="btn btn-green" id="loginBtn" style="width:100%;justify-content:center;margin-top:8px">Send Sign-in Link</button>
     </form>
   </div>
 </div>
@@ -393,12 +394,19 @@ function getAdminSession() {
   try { return JSON.parse(sessionStorage.getItem(ADMIN_SESSION_KEY)); } catch { return null; }
 }
 
-function setAdminSession(admin) {
-  sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(admin));
+function setAdminSession(admin, accessToken) {
+  sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ ...admin, accessToken }));
 }
 
 function clearAdminSession() {
   sessionStorage.removeItem(ADMIN_SESSION_KEY);
+}
+
+function showLoginMessage(message, isError = true) {
+  const el = document.getElementById('loginError');
+  el.textContent = message;
+  el.classList.toggle('success', !isError);
+  el.style.display = 'block';
 }
 
 async function handleLogin(e) {
@@ -407,7 +415,8 @@ async function handleLogin(e) {
   const errEl = document.getElementById('loginError');
   const btn = document.getElementById('loginBtn');
   errEl.style.display = 'none';
-  btn.textContent = 'Verifying...';
+  errEl.classList.remove('success');
+  btn.textContent = 'Sending link...';
   btn.disabled = true;
 
   try {
@@ -418,18 +427,14 @@ async function handleLogin(e) {
     });
     const data = await res.json();
     if (!res.ok || !data.success) {
-      errEl.textContent = data.error || 'Access denied';
-      errEl.style.display = 'block';
-      btn.textContent = 'Sign In';
-      btn.disabled = false;
-      return;
+      throw new Error(data.error || 'Could not send sign-in link');
     }
-    setAdminSession(data.admin);
-    showDashboard(data.admin);
+    showLoginMessage(data.message || 'Check your email for a secure sign-in link.', false);
+    btn.textContent = 'Send Sign-in Link';
+    btn.disabled = false;
   } catch (err) {
-    errEl.textContent = 'Could not connect to server. Make sure the server is running and the database is configured.';
-    errEl.style.display = 'block';
-    btn.textContent = 'Sign In';
+    showLoginMessage(err.message || 'Could not send a sign-in link. Please try again.');
+    btn.textContent = 'Send Sign-in Link';
     btn.disabled = false;
   }
 }
@@ -446,6 +451,62 @@ function showDashboard(admin) {
   document.getElementById('adminDashboard').style.display = 'block';
   document.getElementById('adminEmailDisplay').textContent = admin.email;
   loadDashboardData();
+}
+
+async function completeMagicLinkLogin() {
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  const query = new URLSearchParams(location.search);
+  const accessToken = fragment.get('access_token') || query.get('access_token');
+  const authError = fragment.get('error_description') || query.get('error_description') ||
+    fragment.get('error') || query.get('error');
+  if (!accessToken && !authError) return false;
+
+  history.replaceState(null, '', location.pathname);
+  if (!accessToken) {
+    showLoginMessage(authError || 'The sign-in link is invalid or expired.');
+    return true;
+  }
+
+  try {
+    const res = await fetch('/api/admin-auth', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${accessToken}` }
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.error || 'The sign-in link is invalid or expired.');
+    }
+    setAdminSession(data.admin, accessToken);
+    showDashboard(data.admin);
+  } catch (err) {
+    showLoginMessage(err.message || 'Could not verify the sign-in link.');
+  }
+  return true;
+}
+
+async function restoreAdminSession() {
+  const existing = getAdminSession();
+  if (!existing || !existing.accessToken) {
+    clearAdminSession();
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/admin-auth', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${existing.accessToken}` }
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      clearAdminSession();
+      showLoginMessage('Your admin session expired. Request a new sign-in link.');
+      return;
+    }
+    setAdminSession(data.admin, existing.accessToken);
+    showDashboard(data.admin);
+  } catch (err) {
+    showLoginMessage(err.message || 'Could not verify your admin session.');
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -480,7 +541,19 @@ async function loadDashboardData() {
   document.getElementById('dataContent').style.display = 'none';
 
   try {
-    const res = await fetch('/api/admin?_t=' + Date.now());
+    const session = getAdminSession();
+    if (!session || !session.accessToken) {
+      adminLogout();
+      return;
+    }
+    const res = await fetch('/api/admin?_t=' + Date.now(), {
+      headers: { Authorization: `Bearer ${session.accessToken}` }
+    });
+    if (res.status === 401) {
+      adminLogout();
+      showLoginMessage('Your admin session expired. Request a new sign-in link.');
+      return;
+    }
     if (!res.ok) throw new Error('API returned ' + res.status);
     const data = await res.json();
 
@@ -506,11 +579,24 @@ async function loadDashboardData() {
 }
 
 async function postAdminApi(payload) {
+  const session = getAdminSession();
+  if (!session || !session.accessToken) {
+    adminLogout();
+    throw new Error('Your admin session expired. Sign in again.');
+  }
   const res = await fetch('/api/admin', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${session.accessToken}`
+    },
     body: JSON.stringify(payload)
   });
+  if (res.status === 401) {
+    adminLogout();
+    showLoginMessage('Your admin session expired. Request a new sign-in link.');
+    throw new Error('Admin session expired');
+  }
   const data = await res.json();
   if (!res.ok || data.success === false) throw new Error(data.error || 'Admin API error');
   return data;
@@ -761,11 +847,10 @@ if (localStorage.getItem('swifttradesTheme') === 'light') {
   document.body.classList.add('light-mode');
 }
 
-// Check for existing session
-const existingSession = getAdminSession();
-if (existingSession && existingSession.email) {
-  showDashboard(existingSession);
-}
+(async function initializeAdminAuth() {
+  if (await completeMagicLinkLogin()) return;
+  await restoreAdminSession();
+})();
 </script>
 </body>
 </html>
